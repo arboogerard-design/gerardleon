@@ -212,7 +212,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=22').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=23').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -342,9 +342,10 @@ setInterval(() => {
     const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadedmetadata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
     let vObj = 0, vCur = 0, vAct = null, vBucle = false, vUlt = 0;
     const sigue = (ahora) => {
-      const dt = Math.min(0.05, (ahora - vUlt) / 1000); vUlt = ahora;
+      const dt = Math.min(0.25, (ahora - vUlt) / 1000); vUlt = ahora;
       if (vAct && vAct.seeking) { requestAnimationFrame(sigue); return; }   // no adelantar mientras el fotograma anterior no se ha pintado
-      const d = vObj - vCur, tope = 1.35 * dt;            // como mucho 1,35x la velocidad real del gesto
+      // 29-nov: en PC con el 3D el bucle iba lento y el vídeo se quedaba atrás (0,9 s de 3,4 al fundirse). Va por tiempo, a 2,2x como mucho, y si se queda a más de 0,7 s salta
+      const d = vObj - vCur, tope = (Math.abs(d) > 0.6 ? 3.2 : 1.8) * dt;   // si se queda atrás acelera, sin saltar
       vCur += Math.max(-tope, Math.min(tope, d * 0.16 + Math.sign(d) * 0.002));
       if (Math.abs(vObj - vCur) < 0.004) vCur = vObj;
       if (vAct && !vAct.seeking && Math.abs(vAct.currentTime - vCur) > 0.008) vAct.currentTime = vCur;
