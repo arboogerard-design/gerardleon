@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=17').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=18').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -334,26 +334,35 @@ setInterval(() => {
     const lim = (v, a, b) => Math.min(b, Math.max(a, v));
     const suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     let pend = false;
+    const vD = hf.querySelector('.hf-d .hf-v'), vM = hf.querySelector('.hf-m .hf-v');
+    const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadedmetadata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
     const pinta = () => {
       pend = false;
       const movilHF = innerWidth <= 820;
       // en el móvil la foto va arriba y el texto sube por encima: la cara se destapa en el primer tramo, mientras se ve
-      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.27 : ini.offsetHeight * 0.7), 0, 1);
-      const m = 1 - suave(0.08, 0.32, p);
+      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.4 : ini.offsetHeight * 0.7), 0, 1);
+      const m = 1 - suave(0.03, 0.16, p);
       // glitch mientras se apaga
-      const g = p > 0.06 && p < 0.34;
+      const g = p > 0.02 && p < 0.2;
+      // V8: el vídeo de Veo entra durante el glitch y el scroll lo mueve (capucha → cara)
+      const v = movilHF ? vM : vD;
+      if (v && v.readyState >= 1 && v.duration) {
+        hf.style.setProperty('--hf-v', suave(0.1, 0.18, p).toFixed(3));
+        const t = suave(0.16, 0.72, p) * (v.duration - 0.05);
+        if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t;
+      } else hf.style.setProperty('--hf-v', '0');
       H.classList.toggle('hf-glitch', g);
       hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
       hf.style.setProperty('--hf-gx', g ? ((Math.random() - .5) * 18).toFixed(1) + 'px' : '0px');
       hf.style.setProperty('--hf-h', g ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
-      hf.style.setProperty('--hf-b', suave(0.22, 0.62, p).toFixed(3));
+      hf.style.setProperty('--hf-b', (v && v.duration) ? '0' : suave(0.22, 0.62, p).toFixed(3));
       hf.style.setProperty('--hf-s', (1 + p * 0.06).toFixed(4));
       // la foto queda fija mientras se destapa la cara y luego se funde al entrar la siguiente sección
       const q = scrollY / Math.max(1, ini.offsetHeight);
-      const o = movilHF ? 1 - suave(0.32, 0.7, scrollY / innerHeight) : 1 - suave(0.55, 0.95, q);
+      const o = movilHF ? 1 - suave(0.42, 0.8, scrollY / innerHeight) : 1 - suave(0.5, 0.85, q);
       hf.style.opacity = o.toFixed(3); hf.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     };
     addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
-    addEventListener('resize', pinta); pinta();
+    addEventListener('resize', () => { cargaV(); pinta(); }); cargaV(); pinta();
   }
 }
