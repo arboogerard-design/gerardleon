@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=19').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=20').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -339,6 +339,7 @@ setInterval(() => {
     let vObj = 0, vCur = 0, vAct = null, vBucle = false, vUlt = 0;
     const sigue = (ahora) => {
       const dt = Math.min(0.05, (ahora - vUlt) / 1000); vUlt = ahora;
+      if (vAct && vAct.seeking) { requestAnimationFrame(sigue); return; }   // no adelantar mientras el fotograma anterior no se ha pintado
       const d = vObj - vCur, tope = 1.35 * dt;            // como mucho 1,35x la velocidad real del gesto
       vCur += Math.max(-tope, Math.min(tope, d * 0.16 + Math.sign(d) * 0.002));
       if (Math.abs(vObj - vCur) < 0.004) vCur = vObj;
