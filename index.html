@@ -3,294 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gerard León · Agentes de IA que te quitan faena</title>
-<meta name="description" content="Agentes de WhatsApp, webs y automatizaciones para negocios. Regalos gratis de mis reels y trabajo real en vivo. Escríbeme AGENTE y vemos tu caso.">
-<meta name="theme-color" content="#0C0708">
-<meta property="og:title" content="Gerard León · Agentes de IA que te quitan faena">
-<meta property="og:description" content="Agentes de WhatsApp, webs y automatizaciones para negocios. Escríbeme AGENTE y vemos tu caso.">
-<meta property="og:image" content="img/gerard_1080.webp">
+<title>Gerard León · Agentes IA para negocios</title>
+<meta name="description" content="Cofundador de Clipeya AI Lab. Monto agentes IA para negocios: WhatsApp 24 h, webs y tiendas automáticas. Escríbeme AGENTE.">
+<meta property="og:title" content="Gerard León · Agentes IA para negocios">
+<meta property="og:description" content="Esta página la montan 12 agentes delante de ti. Escríbeme AGENTE y vemos tu caso.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0708'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23F4E8D8' text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="img/gerard_720.webp" as="image" imagesrcset="img/gerard_480.webp 480w, img/gerard_720.webp 720w, img/gerard_1080.webp 1080w" imagesizes="(max-width: 899px) 100vw, 44vw" fetchpriority="high">
-<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#05060F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2305060F%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-weight=%22700%22 font-size=%2215%22 fill=%22%232F6BFF%22 text-anchor=%22middle%22%3EGL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/avatar_gerard.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('monta');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('cargado')){h.classList.remove('monta');h.classList.add('cargado')}},4000)</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
-  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></symbol>
-  <symbol id="flecha" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
 
-<header class="cabecera">
-  <div class="envoltura cabecera__fila">
-    <a class="marca" href="#inicio" aria-label="Gerard León, inicio">
-      <span class="marca__nombre">Gerard León</span>
-      <span class="marca__oficio">Agentes IA para negocios</span>
-    </a>
+<!-- Fondo fijo: azul noche y morado con brillos difusos y estrellas (calco del reel) -->
+<div class="cielo" aria-hidden="true"><canvas id="estrellas"></canvas><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><i class="g g4"></i></div>
+
+<!-- Carga: anillo de 12 agentes, contador y pastillas -->
+<div class="carga" role="status" aria-live="polite">
+  <div class="anillo" aria-hidden="true"><svg class="cur-ico" viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.2 2.6-1.1-2.7-6.1H14z"/></svg></div>
+  <p class="carga-num"><span id="pct">0</span><small>%</small></p>
+  <p class="carga-txt">ARRANCANDO AGENTES <span id="pct-ag">00</span>/12</p>
+  <div class="carga-barra"><i id="barra"></i></div>
+  <ul class="carga-chips" aria-hidden="true"></ul>
+</div>
+
+<header class="cab">
+  <div class="caja cab-in">
+    <a class="logo" href="#inicio" aria-label="Gerard León, inicio">GL</a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#regalos">Regalos</a>
-      <a href="#trabajo">Trabajo</a>
-      <a href="#servicios">Servicios</a>
+      <a href="#sobre">Sobre mí</a><a href="#trabajos">Trabajos</a><a href="#experiencia">Experiencia</a><a href="#servicios">Servicios</a><a href="#regalos">Regalos</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a>
     </nav>
-    <a class="boton boton--linea boton--peque" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    <button class="pcompleta" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
   </div>
 </header>
 
-<main id="contenido">
-
-  <!-- 1 · Promesa -->
-  <section class="portada" id="inicio" aria-labelledby="titular">
-    <div class="portada__foto">
-      <img src="img/gerard_720.webp" srcset="img/gerard_480.webp 480w, img/gerard_720.webp 720w, img/gerard_1080.webp 1080w" sizes="(max-width: 899px) 100vw, 44vw" width="1080" height="1080" alt="Gerard León" fetchpriority="high" decoding="async">
-    </div>
-    <div class="envoltura portada__texto">
-      <p class="antetitulo entra" style="--d:0">Gerard León · Cofundador de Clipeya AI Lab</p>
-      <h1 id="titular" class="entra" style="--d:1">Agentes de IA que te quitan faena.</h1>
-      <p class="entradilla entra" style="--d:2">Para negocios que viven del WhatsApp. Te monto el agente que contesta, la web que vende y las automatizaciones de lo que haces a mano cada día.</p>
-      <div class="acciones entra" style="--d:3">
-        <a class="boton boton--oro" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme AGENTE</a>
-        <a class="boton boton--linea" href="#regalos">Quiero un regalo</a>
+<main>
+  <!-- INICIO -->
+  <section id="inicio" class="sec inicio">
+    <div class="caja inicio-in">
+      <div class="inicio-txt">
+        <p class="ceja b" data-ag="Copy">Cofundador de Clipeya AI Lab</p>
+        <h1 class="nombre b" data-ag="Claude"><span>Gerard</span><span class="azul">León</span></h1>
+        <p class="lead b" data-ag="Copy">Monto agentes IA para negocios: WhatsApp 24 h, webs y tiendas automáticas.</p>
+        <p class="botones b" data-ag="Maqueta">
+          <a class="btn btn-azul" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn-linea" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener">Escríbeme</a>
+        </p>
       </div>
-      <p class="confianza entra" style="--d:4">Trabajo real en esta página: <a href="#trabajo">Cobari, Nolessia, Adikto y nuestro panel</a>.</p>
+      <figure class="avatar b" data-ag="Paleta"><img src="media/avatar_gerard.webp" alt="Avatar 3D de Gerard León saludando, con sudadera negra" width="520" height="1242" fetchpriority="high" decoding="async"></figure>
     </div>
   </section>
 
-  <!-- 2 · Afinidad -->
-  <section class="suena" aria-labelledby="t-suena">
-    <div class="envoltura">
-      <h2 id="t-suena">Si tienes un negocio, esto te suena.</h2>
-      <ol class="suena__lista">
-        <li><span class="num">01</span><p>Te escriben a las 23:40. Contestas por la mañana. <em>Ya han comprado en otro sitio.</em></p></li>
-        <li><span class="num">02</span><p>Pasas la tarde copiando datos del WhatsApp a una libreta o a un Excel.</p></li>
-        <li><span class="num">03</span><p>Tienes web, pero no te trae ni un mensaje.</p></li>
-      </ol>
-      <p class="suena__remate">Eso tiene arreglo. Y no pasa por echarle más horas.</p>
-    </div>
-  </section>
-
-  <!-- 3 · Imán -->
-  <section class="regalos" id="regalos" aria-labelledby="t-regalos">
-    <div class="envoltura">
-      <p class="antetitulo">Regalos</p>
-      <h2 id="t-regalos">Llévate esto gratis.</h2>
-      <p class="intro">Lo que regalo en mis reels. Escríbeme la palabra por WhatsApp y te lo paso.</p>
-      <div class="regalos__rejilla">
-        <article class="regalo">
-          <div class="regalo__doc" aria-hidden="true">
-            <span class="regalo__clave">PDF</span>
-            <code>markitdown documento.pdf -o documento.md</code>
-          </div>
-          <h3>Tus PDF, listos para Claude.</h3>
-          <p>Pásalos a Markdown con MarkItDown, de Microsoft y gratis, y la frase exacta para Claude Code.</p>
-          <a class="boton boton--oro boton--ancho" href="https://wa.me/34623581270?text=PDF" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme PDF</a>
+  <!-- 01 SOBRE MÍ -->
+  <section id="sobre" class="sec">
+    <div class="caja">
+      <h2 class="h-sec b" data-ag="Tipos"><span class="num">01</span>Sobre mí<i class="punto"></i></h2>
+      <div class="sobre-rej">
+        <article class="vidrio sobre-card b" data-ag="Revisor">
+          <h3 class="h-card">Lo monto yo, con un equipo de agentes IA</h3>
+          <p>Soy cofundador de Clipeya AI Lab. Monto webs, tiendas Shopify, bots de WhatsApp y paneles para negocios.</p>
+          <p>Esta página la han montado mis agentes delante de ti. Con tu negocio hago lo mismo: escríbeme AGENTE y vemos tu caso.</p>
         </article>
-        <article class="regalo">
-          <div class="regalo__doc" aria-hidden="true">
-            <span class="regalo__clave">SEGURA</span>
-            <code>alter table public.reservas enable row level security;</code>
-          </div>
-          <h3>Protege tu app antes de lanzarla.</h3>
-          <p>Cierra tu base de datos en Supabase, guarda bien las claves y deja que Claude la revise como un atacante.</p>
-          <a class="boton boton--oro boton--ancho" href="https://wa.me/34623581270?text=SEGURA" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme SEGURA</a>
+        <article class="vidrio cifra b" data-ag="Índice">
+          <p class="cifra-n"><span data-cuenta="24">24</span> h</p>
+          <p>WhatsApp que contesta a tus clientes a cualquier hora.</p>
         </article>
-        <article class="regalo">
-          <div class="regalo__doc" aria-hidden="true">
-            <span class="regalo__clave">SKILL</span>
-            <code>Actúa como auditor de seguridad. Revisa como un atacante…</code>
-          </div>
-          <h3>Revisa una skill antes de instalarla.</h3>
-          <p>El prompt de auditor para mirar una skill o un MCP sin ejecutarlo. Te dice LIMPIO, DUDOSO o PELIGRO.</p>
-          <a class="boton boton--oro boton--ancho" href="https://wa.me/34623581270?text=SKILL" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme SKILL</a>
+        <article class="vidrio cifra b" data-ag="QA">
+          <p class="cifra-n"><span data-cuenta="12">12</span></p>
+          <p>Agentes montando esta página ahora mismo.</p>
         </article>
       </div>
-      <div class="libres">
-        <p class="libres__titulo">Y sin pedirte nada:</p>
-        <ul class="libres__lista">
-          <li><a href="https://arboogerard-design.github.io/regalos/motion/" target="_blank" rel="noopener"><b>MOTION</b><span>4 prompts para que tu web parezca cara</span><svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a></li>
-          <li><a href="https://arboogerard-design.github.io/regalos/galeria/" target="_blank" rel="noopener"><b>GALERIA</b><span>El prompt de la web 3D</span><svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a></li>
-          <li><a href="https://arboogerard-design.github.io/regalos/lampara/" target="_blank" rel="noopener"><b>LAMPARA</b><span>Un login que se enciende al tirar del cordón</span><svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a></li>
-        </ul>
+    </div>
+  </section>
+
+  <!-- 02 TRABAJOS -->
+  <section id="trabajos" class="sec">
+    <div class="caja">
+      <div class="h-fila">
+        <h2 class="h-sec b" data-ag="Tipos"><span class="num">02</span>Trabajos<i class="punto"></i></h2>
+        <p class="flechas b" data-ag="Motion"><button type="button" class="flecha" data-dir="-1" aria-label="Trabajo anterior">←</button><button type="button" class="flecha" data-dir="1" aria-label="Trabajo siguiente">→</button></p>
+      </div>
+      <div class="pista" tabindex="0" aria-label="Trabajos, desliza para ver más">
+        <article class="vidrio trabajo b" data-ag="Constructor">
+          <div class="trabajo-media"><video src="media/cobari_pc.mp4" poster="media/cobari_pc_poster.webp" muted loop playsinline preload="none" width="960" height="600" aria-label="Grabación de la web de Cobari"></video></div>
+          <p class="meta">Web para electricista · En vivo</p>
+          <h3 class="h-card">Cobari</h3>
+          <p>Recorres la casa cuarto a cuarto y pides presupuesto por WhatsApp.</p>
+          <ul class="tags"><li>Web</li><li>WhatsApp</li><li>Presupuestos</li></ul>
+          <a class="lnk" href="https://clipeya.github.io/demos/cobari/" target="_blank" rel="noopener">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="vidrio trabajo b" data-ag="Lector">
+          <div class="trabajo-media"><video src="media/crm_pc.mp4" poster="media/crm_pc_poster.webp" muted loop playsinline preload="none" width="960" height="600" aria-label="Grabación del panel de clientes, datos difuminados"></video></div>
+          <p class="meta">Clipeya AI Lab · Grabación real</p>
+          <h3 class="h-card">Panel de clientes</h3>
+          <p>Cada negocio con sus fallos medidos y lo que toca hacer hoy. Datos difuminados.</p>
+          <ul class="tags"><li>CRM</li><li>Panel</li><li>Automatización</li></ul>
+        </article>
+        <article class="vidrio trabajo b" data-ag="Docs">
+          <div class="trabajo-media"><video src="media/nolessia_pc.mp4" poster="media/nolessia_pc_poster.webp" muted loop playsinline preload="none" width="960" height="600" aria-label="Grabación de la tienda Nolessia"></video></div>
+          <p class="meta">Tienda propia · En vivo</p>
+          <h3 class="h-card">Nolessia</h3>
+          <p>Tienda de cuidado de la piel pensada para comprar desde el móvil.</p>
+          <ul class="tags"><li>Shopify</li><li>Móvil</li></ul>
+          <a class="lnk" href="https://nolessia.com" target="_blank" rel="noopener">Abrir tienda <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <div class="progreso" aria-hidden="true"><i id="prog-pista"></i></div>
+    </div>
+  </section>
+
+  <!-- 03 EXPERIENCIA -->
+  <section id="experiencia" class="sec">
+    <div class="caja">
+      <h2 class="h-sec b" data-ag="Tipos"><span class="num">03</span>Experiencia<i class="punto"></i></h2>
+      <div class="linea-t">
+        <i class="eje" aria-hidden="true"></i>
+        <article class="vidrio hito izq b" data-ag="Claude">
+          <p class="fecha">Ahora</p>
+          <h3 class="h-card">Cofundador</h3>
+          <p class="sub">Clipeya AI Lab</p>
+          <ul class="vinetas"><li>Webs élite y tiendas Shopify</li><li>Bot de WhatsApp y WhatsApp con IA</li><li>ManyChat para Instagram</li><li>CRM y panel de clientes</li><li>Embudos y emails automáticos</li></ul>
+        </article>
+        <article class="vidrio hito der b" data-ag="Copy">
+          <p class="fecha">Ahora</p>
+          <h3 class="h-card">Tienda propia</h3>
+          <p class="sub">Nolessia</p>
+          <ul class="vinetas"><li>Cuidado de la piel</li><li>Pensada para comprar desde el móvil</li></ul>
+        </article>
+        <article class="vidrio hito izq b" data-ag="Motion">
+          <p class="fecha">Ahora</p>
+          <h3 class="h-card">Marca personal</h3>
+          <p class="sub">@gerardleon.ai</p>
+          <ul class="vinetas"><li>Regalos gratis: skills, PDF y prompts</li></ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 4 · Prueba -->
-  <section class="trabajo" id="trabajo" aria-labelledby="t-trabajo">
-    <div class="envoltura">
-      <p class="antetitulo">Trabajo real</p>
-      <h2 id="t-trabajo">Míralo en vivo.</h2>
-
-      <article class="caso">
-        <div class="caso__pantalla">
-          <video muted loop playsinline preload="none" poster="media/cobari_pc_poster.jpg" width="960" height="600" aria-label="Grabación de la web de Cobari"><source src="media/cobari_pc.mp4" type="video/mp4"></video>
-        </div>
-        <div class="caso__texto">
-          <p class="caso__num">001 · Web para un electricista</p>
-          <h3>Cobari Solutions</h3>
-          <p>Electricidad y fontanería: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla, por WhatsApp.</p>
-          <a class="enlace" href="https://clipeya.github.io/demos/cobari/" target="_blank" rel="noopener">Ver la web<svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a>
-        </div>
-      </article>
-
-      <article class="caso caso--girado">
-        <div class="caso__pantalla">
-          <video muted loop playsinline preload="none" poster="media/nolessia_pc_poster.jpg" width="960" height="600" aria-label="Grabación de la tienda Nolessia"><source src="media/nolessia_pc.mp4" type="video/mp4"></video>
-        </div>
-        <div class="caso__texto">
-          <p class="caso__num">002 · Tienda propia</p>
-          <h3>Nolessia</h3>
-          <p>Nuestra tienda de cuidado de la piel, hecha por nosotros y pensada para comprar desde el móvil. Está en vivo.</p>
-          <a class="enlace" href="https://nolessia.com" target="_blank" rel="noopener">Ver la tienda<svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a>
-        </div>
-      </article>
-
-      <article class="caso">
-        <div class="caso__pantalla">
-          <video muted loop playsinline preload="none" poster="media/crm_pc_poster.jpg" width="960" height="600" aria-label="Grabación del panel de clientes, con los datos difuminados"><source src="media/crm_pc.mp4" type="video/mp4"></video>
-        </div>
-        <div class="caso__texto">
-          <p class="caso__num">003 · Panel de clientes</p>
-          <h3>Nuestro panel</h3>
-          <p>Cada negocio en su sitio: sus fallos medidos, el primer mensaje listo y lo que toca hacer hoy. Grabación real, con los datos difuminados.</p>
-        </div>
-      </article>
-
-      <article class="caso caso--girado">
-        <div class="caso__pantalla">
-          <video muted loop playsinline preload="none" poster="media/adikto_poster.jpg" width="960" height="600" aria-label="Grabación de la demo de Adikto Tattoo"><source src="media/adikto.mp4" type="video/mp4"></video>
-        </div>
-        <div class="caso__texto">
-          <p class="caso__num">004 · Web con reservas</p>
-          <h3>Adikto Tattoo <span class="etiqueta">Demo</span></h3>
-          <p>Una demo para un estudio de tatuajes: huecos libres y reserva desde el móvil.</p>
-          <a class="enlace" href="https://clipeya.github.io/demos/adikto/" target="_blank" rel="noopener">Ver la demo<svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a>
-        </div>
-      </article>
-
-      <div class="siguiente">
-        <p>¿Tu negocio es el siguiente?</p>
-        <a class="boton boton--oro" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme AGENTE</a>
+  <!-- 04 SERVICIOS -->
+  <section id="servicios" class="sec">
+    <div class="caja">
+      <h2 class="h-sec b" data-ag="Tipos"><span class="num">04</span>Servicios<i class="punto"></i></h2>
+      <div class="serv-rej">
+        <article class="vidrio serv b" data-ag="Maqueta">
+          <span class="serv-ico ico-shopify" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#95BF47" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg></span>
+          <p class="meta">Webs y tiendas</p>
+          <h3 class="h-card">Web élite y tienda Shopify</h3>
+          <p class="sub">Pensadas para vender desde el móvil</p>
+          <p class="serv-n">En vivo <small>/ Cobari y Nolessia</small></p>
+        </article>
+        <article class="vidrio serv b" data-ag="Revisor">
+          <span class="serv-ico ico-whatsapp" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#25D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <p class="meta">WhatsApp e Instagram</p>
+          <h3 class="h-card">Bot de WhatsApp y ManyChat</h3>
+          <p class="sub">Contesta y agenda por ti</p>
+          <p class="serv-n">24 h <small>/ al día</small></p>
+        </article>
+        <aside class="serv-lista b" data-ag="Lector">
+          <p class="meta">También monto</p>
+          <ul><li>Landing de venta</li><li>Embudo de venta</li><li>Emails automáticos</li><li>CRM y panel</li><li>Agente de IA a medida</li><li>Anuncios de Meta</li></ul>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- 5 · Quién soy -->
-  <section class="quien" aria-labelledby="t-quien">
-    <div class="envoltura quien__fila">
-      <div class="quien__texto">
-        <p class="antetitulo">Quién soy</p>
-        <h2 id="t-quien">Soy Gerard.</h2>
-        <ul class="golpes">
-          <li>Monto agentes de IA, webs y automatizaciones para negocios.</li>
-          <li>Con Andy llevo Clipeya AI Lab, nuestro estudio.</li>
-          <li>Nolessia es nuestra propia tienda: la montamos y la llevamos nosotros.</li>
-          <li>En Instagram, @gerardleon.ai, enseño lo que monto para que lo copies.</li>
-        </ul>
-        <div class="acciones">
-          <a class="enlace" href="https://arboogerard-design.github.io/clipeya-web/" target="_blank" rel="noopener">Ver Clipeya AI Lab<svg class="ico" aria-hidden="true"><use href="#flecha"/></svg></a>
-          <a class="enlace" href="https://instagram.com/gerardleon.ai" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ig"/></svg>Instagram</a>
-        </div>
-      </div>
-      <a class="quien__marco" href="https://arboogerard-design.github.io/clipeya-web/" target="_blank" rel="noopener" aria-label="Abrir la web de Clipeya AI Lab">
-        <span class="navegador" aria-hidden="true"><i></i><i></i><i></i><img src="img/clipeya_spark_horizontal_oscuro.svg" alt="" width="96" height="20"></span>
-        <img src="img/clipeya_web.jpg" width="960" height="600" alt="Portada de la web de Clipeya AI Lab: Webs que venden, para negocios pequeños" loading="lazy" decoding="async">
-      </a>
-    </div>
-  </section>
-
-  <!-- 6 · Oferta -->
-  <section class="servicios" id="servicios" aria-labelledby="t-servicios">
-    <div class="envoltura">
-      <p class="antetitulo">Servicios</p>
-      <h2 id="t-servicios">Qué te monto.</h2>
-      <ol class="servicios__lista">
-        <li><span class="num">01</span><h3>Agente de WhatsApp</h3><p>Contesta al momento, a cualquier hora, y te pasa solo lo que necesita tu respuesta.</p></li>
-        <li><span class="num">02</span><h3>Web o tienda</h3><p>Rápida, pensada para el móvil y con el WhatsApp dentro, para que te escriban.</p></li>
-        <li><span class="num">03</span><h3>Automatizaciones</h3><p>Lo que haces a mano cada día, hecho solo: avisos, fichas y seguimientos.</p></li>
-      </ol>
-      <div class="servicios__pie">
-        <p>Lo montamos desde Clipeya AI Lab. Las tarifas están publicadas en su web.</p>
-        <div class="acciones">
-          <a class="boton boton--linea" href="https://arboogerard-design.github.io/clipeya-web/#servicios" target="_blank" rel="noopener">Ver tarifas en Clipeya</a>
-          <a class="boton boton--oro" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme AGENTE</a>
-        </div>
+  <!-- 05 REGALOS -->
+  <section id="regalos" class="sec">
+    <div class="caja">
+      <h2 class="h-sec b" data-ag="Tipos"><span class="num">05</span>Regalos<i class="punto"></i></h2>
+      <div class="reg-rej">
+        <article class="vidrio reg b" data-ag="Docs">
+          <p class="reg-cab"><span class="reg-logo ico-instagram" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#E1306C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="meta">@gerardleon.ai</span></p>
+          <h3 class="h-card">Regalos gratis</h3>
+          <p>Lo que uso yo, para copiar y pegar.</p>
+          <ul class="tags"><li>Skill segura</li><li>PDF</li><li>Responde WhatsApp</li><li>Prompts motion</li></ul>
+          <a class="lnk" href="https://arboogerard-design.github.io/regalos/" target="_blank" rel="noopener">Abrir regalos <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="vidrio reg b" data-ag="Constructor">
+          <p class="meta">Instagram</p>
+          <h3 class="h-card">@gerardleon.ai</h3>
+          <p>Escríbeme AGENTE y vemos tu caso.</p>
+          <div class="reg-fotos"><img src="media/cobari_pc_poster.webp" alt="Portada de la web de Cobari" width="960" height="600" loading="lazy"><img src="media/nolessia_pc_poster.webp" alt="Portada de la tienda Nolessia" width="960" height="600" loading="lazy"></div>
+          <a class="lnk" href="https://instagram.com/gerardleon.ai" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 7 · Contacto -->
-  <section class="empezar" id="empezar" aria-labelledby="t-empezar">
-    <div class="envoltura empezar__fila">
-      <div>
-        <p class="antetitulo">Cómo trabajamos</p>
-        <h2 id="t-empezar">Tres pasos. Sin llamadas eternas.</h2>
-        <ol class="pasos">
-          <li><b>Me escribes AGENTE.</b><span>Por WhatsApp. Me cuentas qué haces.</span></li>
-          <li><b>Vemos tu caso.</b><span>Qué te quita más horas y qué puede hacerse solo.</span></li>
-          <li><b>Lo montamos.</b><span>Y lo dejamos funcionando contigo.</span></li>
-        </ol>
-      </div>
-      <form class="formulario" id="form-caso" novalidate>
-        <h3>Cuéntame tu caso</h3>
-        <div class="campo">
-          <label for="f-nombre">Tu nombre</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="e-nombre">
-          <p class="error" id="e-nombre" data-msg="Pon tu nombre." aria-live="polite"></p>
-        </div>
-        <div class="campo">
-          <label for="f-negocio">¿A qué te dedicas?</label>
-          <input id="f-negocio" name="negocio" type="text" placeholder="Ej.: una peluquería" required aria-describedby="e-negocio">
-          <p class="error" id="e-negocio" data-msg="Dime a qué te dedicas." aria-live="polite"></p>
-        </div>
-        <div class="campo">
-          <label for="f-horas">¿Qué te quita más horas?</label>
-          <textarea id="f-horas" name="horas" rows="3" placeholder="Ej.: contestar mensajes por la noche" required aria-describedby="e-horas"></textarea>
-          <p class="error" id="e-horas" data-msg="Cuéntame qué te quita horas." aria-live="polite"></p>
-        </div>
-        <button class="boton boton--oro boton--ancho" type="submit"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Mandarlo por WhatsApp</button>
-        <p class="nota">Se abre tu WhatsApp con el mensaje escrito. Tú decides si lo envías.</p>
-      </form>
+  <!-- 06 HERRAMIENTAS -->
+  <section id="herramientas" class="sec">
+    <div class="caja">
+      <h2 class="h-sec b" data-ag="Tipos"><span class="num">06</span>Herramientas<i class="punto"></i></h2>
+      <ul class="hz">
+        <li class="hz-t b" data-ag="Claude"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#D97757" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="hz-n">Claude Code</span></li>
+        <li class="hz-t b" data-ag="Constructor"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#EA4B71" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></span><span class="hz-n">n8n</span></li>
+        <li class="hz-t b" data-ag="Maqueta"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#95BF47" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg></span><span class="hz-n">Shopify</span></li>
+        <li class="hz-t b" data-ag="Copy"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#25D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="hz-n">WhatsApp</span></li>
+        <li class="hz-t b" data-ag="Paleta"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#1877F2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span><span class="hz-n">Meta</span></li>
+        <li class="hz-t b" data-ag="Tipos"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#8E75B2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span><span class="hz-n">Gemini</span></li>
+        <li class="hz-t b" data-ag="Revisor"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#4B8BBE" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="hz-n">Python</span></li>
+        <li class="hz-t b" data-ag="Motion"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#44B78B" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></svg></span><span class="hz-n">Django</span></li>
+        <li class="hz-t b" data-ag="Docs"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#E9ECF5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="hz-n">GitHub</span></li>
+        <li class="hz-t b" data-ag="Índice"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#2FA84F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.72 17.91V6.5l-.53-.49L9.05 18.52l-1.29-.06L24 1.53l-.33-.95-11.93 1-5.75 6.6v-.23l4.7-5.39-1.38-.77-9.11.77v2.85l1.91.46v.01l.19-.01-.56.66v10.6c.609-.126 1.22-.241 1.83-.36L14.12 5.22l.83-.04L0 21.44l9.67.82 1.35-.77 6.82-6.74v2.15l-5.72 5.57 11.26.95.35-.94v-3.16l-3.29-.18c.434-.403.858-.816 1.28-1.23z"/></svg></span><span class="hz-n">FFmpeg</span></li>
+        <li class="hz-t b" data-ag="QA"><span class="hz-i"><svg aria-hidden="true" focusable="false" fill="#E9ECF5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="hz-n">Codex</span></li>
+      </ul>
+      <ul class="hz-pills b" data-ag="Copy"><li>Agentes IA</li><li>Automatizaciones</li><li>ManyChat</li><li>GoHighLevel</li><li>Prompts</li></ul>
     </div>
   </section>
 
-  <!-- 8 · Preguntas -->
-  <section class="preguntas" aria-labelledby="t-preguntas">
-    <div class="envoltura preguntas__fila">
-      <h2 id="t-preguntas">Preguntas</h2>
-      <div class="preguntas__lista">
-        <details><summary>¿Cuánto cuesta?</summary><p>Las tarifas de Clipeya están publicadas. Cuando veo tu caso, te digo cuál encaja.</p></details>
-        <details><summary>¿Tengo que saber de IA?</summary><p>No. Me cuentas tu día y lo montamos nosotros.</p></details>
-        <details><summary>¿Los regalos tienen truco?</summary><p>No. Escribes la palabra y te paso el archivo. Si luego quieres hablar de tu negocio, hablamos.</p></details>
-        <details><summary>¿Y si no sé qué automatizar?</summary><p>Para eso es la primera conversación: me cuentas qué repites cada día y vemos qué puede hacerse solo.</p></details>
+  <!-- CONTACTO -->
+  <section id="contacto" class="sec contacto">
+    <div class="caja">
+      <p class="meta b" data-ag="Índice">Contacto</p>
+      <h2 class="h-contacto b" data-ag="Claude">Mis <span class="azul">contactos</span></h2>
+      <div class="con-rej">
+        <a class="con b" data-ag="QA" href="https://instagram.com/gerardleon.ai" target="_blank" rel="noopener">
+          <span class="con-ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#E1306C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+          <span class="con-txt"><span class="meta">Instagram</span><strong>@gerardleon.ai</strong></span>
+          <span class="con-acc">Abrir ↗</span>
+        </a>
+        <a class="con con-wa b" data-ag="Revisor" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener">
+          <span class="con-ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#25D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+          <span class="con-txt"><span class="meta">WhatsApp</span><strong>Escríbeme AGENTE</strong></span>
+          <span class="con-btn">Abrir WhatsApp</span>
+        </a>
+        <a class="con b" data-ag="Lector" href="https://arboogerard-design.github.io/regalos/" target="_blank" rel="noopener">
+          <span class="con-ico con-ico-txt" aria-hidden="true">✦</span>
+          <span class="con-txt"><span class="meta">Regalos</span><strong>Página de regalos</strong></span>
+          <span class="con-acc">Abrir ↗</span>
+        </a>
       </div>
-    </div>
-  </section>
-
-  <!-- 9 · Cierre -->
-  <section class="cierre" aria-labelledby="t-cierre">
-    <div class="envoltura">
-      <h2 id="t-cierre">¿Qué te quita más horas a la semana?</h2>
-      <p>Cuéntamelo por WhatsApp y vemos si un agente lo hace por ti.</p>
-      <a class="boton boton--oro boton--grande" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme AGENTE</a>
+      <footer class="pie"><span>Gerard León</span><span>Página montada por 12 agentes</span></footer>
     </div>
   </section>
 </main>
 
-<footer class="pie">
-  <div class="envoltura pie__fila">
-    <p>Gerard León · @gerardleon.ai · Cofundador de Clipeya AI Lab · 2026</p>
-    <nav aria-label="Enlaces del pie">
-      <a href="https://instagram.com/gerardleon.ai" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://arboogerard-design.github.io/clipeya-web/" target="_blank" rel="noopener">Clipeya AI Lab</a>
-      <a href="https://arboogerard-design.github.io/regalos/" target="_blank" rel="noopener">Regalos</a>
-    </nav>
-  </div>
-</footer>
+<!-- Capa de construcción: cajas de selección (se mueven con la página) y cursores (fijos) -->
+<div class="cajas-sel" aria-hidden="true"></div>
+<div class="cursores" aria-hidden="true"></div>
 
-<a class="barra-movil" id="barra-movil" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Escríbeme AGENTE</a>
+<!-- Barra de abajo -->
+<div class="barra" role="group" aria-label="Agentes">
+  <span class="online"><i></i><b>12</b> agentes en línea</span>
+  <button type="button" class="bb bb-azul" id="b-parar" aria-pressed="false">Parar</button>
+  <button type="button" class="bb" id="b-vel" aria-label="Velocidad">1x</button>
+  <button type="button" class="bb" id="b-tour" aria-pressed="false">Tour</button>
+  <button type="button" class="bb bb-ico" id="b-otra" aria-label="Volver a montar esta sección"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4"/></svg></button>
+</div>
 
-<script src="app.js" defer></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
