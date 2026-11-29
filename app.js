@@ -59,7 +59,7 @@ const cursores = AG.map(([n, c], i) => {
 });
 const suaveIO = p => -(Math.cos(Math.PI * p) - 1) / 2;
 function ir(o, x, y, dur) { o.fx = o.x; o.fy = o.y; o.tx = x; o.ty = y; o.t0 = performance.now(); o.dur = dur / vel; }
-const PROHIBIDO = 'h1,h2,h3,p,li,.btn,.cab,.cab-cta,.con-wa,.lnk,.obra-pantalla,.retrato img,.barra,.paso,.movil-3d,.demo-rapidos,.demo-panel,.flota';
+const PROHIBIDO = 'h1,h2,h3,p,li,.pie,.btn,.cab,.cab-cta,.con-wa,.lnk,.obra-pantalla,.retrato img,.barra,.paso,.movil-3d,.demo-rapidos,.demo-panel,.flota';
 // V6: un puntero tampoco se posa encima de otro (antes 8 se amontonaban en el borde derecho del contacto, con las etiquetas pisándose)
 function conOtros(o, z) { return z.concat(cursores.filter(c => c !== o && c.tx != null).map(c => { const b = huella(c, c.tx, c.ty, c.lado, c.tag); return [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6]; })); }
 function zonas(sin) {
@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=10').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=12').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -312,3 +312,16 @@ if (!H.classList.contains('monta')) {
   const ver = () => { const r = ini ? ini.getBoundingClientRect() : { bottom: 0 }; H.classList.toggle('barra-fuera', r.bottom < innerHeight * 0.55); };
   addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
 }
+
+/* Bugs 29-nov (2): una etiqueta de agente nunca se queda encima de un título o texto.
+   Cada 0,4 s: si la etiqueta pisa texto, se calla (se ve solo la flecha); si el agente está descansando, además se aparta. */
+setInterval(() => {
+  if (document.hidden) return;
+  const z = zonas();
+  for (const o of cursores) {
+    if (o.el.classList.contains('fuera')) continue;
+    const pisa = choca(huella(o, o.x, o.y, o.lado, true), z);
+    if (pisa) { o.el.classList.add('calla'); if (o.libre && performance.now() - o.t0 > o.dur) retirar(o, z); }
+    else if (o.tag) o.el.classList.remove('calla');
+  }
+}, 400);

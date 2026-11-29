@@ -501,3 +501,19 @@ html.con-scroll .cab{background:rgba(12,7,8,.74);box-shadow:0 1px 0 rgba(244,232
 html.barra-fuera .barra{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(24px)}
 .pie{padding-bottom:72px}
 @media (max-width:700px){.barra{display:none}}
+
+/* Bugs 29-nov (2): las pantallas 3D se veían a través del texto.
+   - «Pruébalo»: el chat, las preguntas y «Tu panel» iban encima de las pantallas de la derecha y quedaba cargado: velo oscuro en toda la sección.
+   - «Cómo empezamos»: una pantalla del túnel pasaba por detrás del texto: velo de izquierda a derecha detrás de los pasos.
+   El 3D sigue viéndose, más apagado, en los bordes. */
+#demo,#como{position:relative;z-index:0;isolation:isolate}
+#demo::before,#como::before{content:"";position:absolute;inset:-40px 0;z-index:-1;pointer-events:none}
+#demo::before{background:radial-gradient(120% 90% at 50% 50%,rgba(12,7,8,.88) 0%,rgba(12,7,8,.8) 55%,rgba(12,7,8,.35) 100%)}
+#como::before{background:linear-gradient(90deg,rgba(12,7,8,.9) 0%,rgba(12,7,8,.8) 45%,rgba(12,7,8,.2) 75%,rgba(12,7,8,0) 100%)}
+@media (max-width:700px){#como::before{background:rgba(12,7,8,.78)}}
+/* Bugs 29-nov (2): el nombre «Peluquería Alba» se cortaba («P…») en el iPhone flotante cuando la pantalla es baja.
+   Sin los iconos de vídeo y llamada en el flotante y con el nombre en dos líneas si hace falta: siempre entero. */
+.movil-3d-auto .wa-cab .wa-ico:not(.wa-atras){display:none}
+.movil-3d-auto .wa-quien strong{white-space:normal;overflow:visible;text-overflow:clip;font-size:13.5px;line-height:1.15}
+/* velos con bordes suaves (sin franja dura arriba y abajo) */
+#demo::before,#como::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
