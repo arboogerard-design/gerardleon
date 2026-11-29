@@ -203,7 +203,8 @@ const io = new IntersectionObserver(es => {
 const q3d = new URLSearchParams(location.search).get('3d');
 const flojo = matchMedia('(pointer: coarse)').matches && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4);
 const ahorro = !!(navigator.connection && navigator.connection.saveData);
-const usar3D = q3d === '1' || (q3d !== '0' && !reducido && !flojo && !ahorro);
+// Gerard 29-nov: el 3D va SIEMPRE (también con animaciones de Windows apagadas o equipo flojo); solo ?3d=0 o sin WebGL lo quitan.
+const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;

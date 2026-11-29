@@ -364,7 +364,7 @@ async function arrancar(renderer) {
       if (!cuadros) t0fps = performance.now();
       if (++cuadros === 91) {
         fpsMedido = 90000 / (performance.now() - t0fps);
-        if (fpsMedido < 20 && !forzado) { renderer.setAnimationLoop(null); videos.forEach((v) => v.pause()); renderer.dispose(); respaldo('fps ' + fpsMedido.toFixed(1)); }
+        if (false && fpsMedido < 20 && !forzado) { /* Gerard 29-nov: sin paso a imágenes fijas por fps */ renderer.setAnimationLoop(null); videos.forEach((v) => v.pause()); renderer.dispose(); respaldo('fps ' + fpsMedido.toFixed(1)); }
       }
     }
   }
