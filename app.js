@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=18').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=19').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -336,6 +336,15 @@ setInterval(() => {
     let pend = false;
     const vD = hf.querySelector('.hf-d .hf-v'), vM = hf.querySelector('.hf-m .hf-v');
     const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadedmetadata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
+    let vObj = 0, vCur = 0, vAct = null, vBucle = false, vUlt = 0;
+    const sigue = (ahora) => {
+      const dt = Math.min(0.05, (ahora - vUlt) / 1000); vUlt = ahora;
+      const d = vObj - vCur, tope = 1.35 * dt;            // como mucho 1,35x la velocidad real del gesto
+      vCur += Math.max(-tope, Math.min(tope, d * 0.16 + Math.sign(d) * 0.002));
+      if (Math.abs(vObj - vCur) < 0.004) vCur = vObj;
+      if (vAct && !vAct.seeking && Math.abs(vAct.currentTime - vCur) > 0.008) vAct.currentTime = vCur;
+      if (vCur !== vObj || (vAct && vAct.seeking)) requestAnimationFrame(sigue); else vBucle = false;
+    };
     const pinta = () => {
       pend = false;
       const movilHF = innerWidth <= 820;
@@ -348,8 +357,9 @@ setInterval(() => {
       const v = movilHF ? vM : vD;
       if (v && v.readyState >= 1 && v.duration) {
         hf.style.setProperty('--hf-v', suave(0.1, 0.18, p).toFixed(3));
-        const t = suave(0.16, 0.72, p) * (v.duration - 0.05);
-        if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t;
+        // Gerard 29-nov «se ve estático pam pam pam»: el vídeo no salta al fotograma del scroll, lo persigue suave a ritmo de gesto real
+        vObj = suave(0.16, 0.72, p) * (v.duration - 0.05); vAct = v;
+        if (!vBucle) { vBucle = true; vUlt = performance.now(); requestAnimationFrame(sigue); }
       } else hf.style.setProperty('--hf-v', '0');
       H.classList.toggle('hf-glitch', g);
       hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
