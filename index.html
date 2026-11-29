@@ -13,8 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230C0708%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial Narrow,Arial%22 font-weight=%22800%22 font-size=%2215%22 fill=%22%23C93A6E%22 text-anchor=%22middle%22%3EGL%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/gerard_real.webp" imagesrcset="media/gerard_real_720.webp 720w, media/gerard_real.webp 1080w" imagesizes="(max-width:820px) 92vw, 620px" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="preload" as="image" href="media/heroA.webp" media="(min-width:821px)" fetchpriority="high"><link rel="preload" as="image" href="media/heroA_m.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css?v=16">
 <script>document.documentElement.classList.add('js','monta');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('cargado')){h.classList.remove('monta');h.classList.add('cargado')}},4000)</script>
 </head>
 <body>
@@ -48,6 +48,7 @@
 <main>
   <!-- INICIO · el anillo de pantallas gira detrás, visto desde arriba -->
   <section id="inicio" class="sec inicio" data-vista="arriba">
+    <div class="hero-foto" aria-hidden="true"><div class="hf-lienzo hf-d"><img class="hf-a" src="media/heroA.webp" alt="" width="1800" height="1012" fetchpriority="high" decoding="async"><img class="hf-b" src="media/heroB.webp" alt="" width="1800" height="1012" decoding="async"><svg class="hf-masc d" viewBox="0 0 2400 1350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="neond" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(1694.5 429.5) rotate(-6)" filter="url(#neond)" fill="none" stroke="#FF4FA3" stroke-width="9" stroke-linecap="round"><path d="M-120,-28L-60,28M-60,-28L-120,28"/><path d="M60,-28L120,28M120,-28L60,28"/><path d="M-100,198Q0,268 100,198"/><path d="M-75,193L-75,233"/><path d="M-50,204L-50,244"/><path d="M-25,211L-25,251"/><path d="M0,213L0,253"/><path d="M25,211L25,251"/><path d="M50,204L50,244"/><path d="M75,193L75,233"/></g></svg></div><div class="hf-lienzo hf-m"><img class="hf-a" src="media/heroA_m.webp" alt="" width="1280" height="1600" decoding="async"><img class="hf-b" src="media/heroB_m.webp" alt="" width="1280" height="1600" decoding="async"><svg class="hf-masc m" viewBox="0 0 1280 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="neonm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(610 509) rotate(-6) scale(1.2)" filter="url(#neonm)" fill="none" stroke="#FF4FA3" stroke-width="9" stroke-linecap="round"><path d="M-120,-28L-60,28M-60,-28L-120,28"/><path d="M60,-28L120,28M120,-28L60,28"/><path d="M-100,198Q0,268 100,198"/><path d="M-75,193L-75,233"/><path d="M-50,204L-50,244"/><path d="M-25,211L-25,251"/><path d="M0,213L0,253"/><path d="M25,211L25,251"/><path d="M50,204L50,244"/><path d="M75,193L75,233"/></g></svg></div></div>
     <div class="caja inicio-in">
       <div class="inicio-txt velo">
         <p class="ceja b" data-ag="Copy">Cofundador de Clipeya AI Lab</p>
@@ -58,7 +59,7 @@
           <a class="btn btn-linea" href="#cobari">Ver trabajos <span class="btn-f" aria-hidden="true">↓</span></a>
         </p>
       </div>
-      <figure class="retrato b" data-ag="Paleta"><span class="retrato-luz" aria-hidden="true"></span><img src="media/gerard_real.webp" srcset="media/gerard_real_720.webp 720w, media/gerard_real.webp 1080w" sizes="(max-width:820px) 92vw, 620px" alt="Gerard León, retrato con camiseta negra" width="1080" height="1080" fetchpriority="high" decoding="async"></figure>
+      
     </div>
   </section>
 
@@ -287,7 +288,7 @@
   <button type="button" class="bb bb-ico" id="b-otra" aria-label="Volver a montar esta sección"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4"/></svg></button>
 </div>
 
-<script type="module" src="app.js?v=12"></script>
-<script type="module" src="demo.js?v=12"></script>
+<script type="module" src="app.js?v=16"></script>
+<script type="module" src="demo.js?v=16"></script>
 </body>
 </html>

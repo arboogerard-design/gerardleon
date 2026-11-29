@@ -59,7 +59,7 @@ const cursores = AG.map(([n, c], i) => {
 });
 const suaveIO = p => -(Math.cos(Math.PI * p) - 1) / 2;
 function ir(o, x, y, dur) { o.fx = o.x; o.fy = o.y; o.tx = x; o.ty = y; o.t0 = performance.now(); o.dur = dur / vel; }
-const PROHIBIDO = 'h1,h2,h3,p,li,.pie,.btn,.cab,.cab-cta,.con-wa,.lnk,.obra-pantalla,.retrato img,.barra,.paso,.movil-3d,.demo-rapidos,.demo-panel,.flota';
+const PROHIBIDO = '.hf-lienzo,h1,h2,h3,p,li,.pie,.btn,.cab,.cab-cta,.con-wa,.lnk,.obra-pantalla,.retrato img,.barra,.paso,.movil-3d,.demo-rapidos,.demo-panel,.flota';
 // V6: un puntero tampoco se posa encima de otro (antes 8 se amontonaban en el borde derecho del contacto, con las etiquetas pisándose)
 function conOtros(o, z) { return z.concat(cursores.filter(c => c !== o && c.tx != null).map(c => { const b = huella(c, c.tx, c.ty, c.lado, c.tag); return [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6]; })); }
 function zonas(sin) {
@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=12').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=16').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -325,3 +325,35 @@ setInterval(() => {
     else if (o.tag) o.el.classList.remove('calla');
   }
 }, 400);
+
+/* V7 · Inicio con capucha: al bajar, la máscara de neón se apaga con glitch y aparece la cara (foto B). */
+{
+  const hf = document.querySelector('.hero-foto');
+  if (hf) {
+    const ini = document.getElementById('inicio');
+    const lim = (v, a, b) => Math.min(b, Math.max(a, v));
+    const suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    let pend = false;
+    const pinta = () => {
+      pend = false;
+      const movilHF = innerWidth <= 820;
+      // en el móvil la foto va arriba y el texto sube por encima: la cara se destapa en el primer tramo, mientras se ve
+      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.3 : ini.offsetHeight * 0.7), 0, 1);
+      const m = 1 - suave(0.08, 0.32, p);
+      // glitch mientras se apaga
+      const g = p > 0.06 && p < 0.34;
+      H.classList.toggle('hf-glitch', g);
+      hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
+      hf.style.setProperty('--hf-gx', g ? ((Math.random() - .5) * 18).toFixed(1) + 'px' : '0px');
+      hf.style.setProperty('--hf-h', g ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
+      hf.style.setProperty('--hf-b', suave(0.22, 0.62, p).toFixed(3));
+      hf.style.setProperty('--hf-s', (1 + p * 0.06).toFixed(4));
+      // la foto queda fija mientras se destapa la cara y luego se funde al entrar la siguiente sección
+      const q = scrollY / Math.max(1, ini.offsetHeight);
+      const o = movilHF ? 1 : 1 - suave(0.55, 0.95, q);
+      hf.style.opacity = o.toFixed(3); hf.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+    };
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
+    addEventListener('resize', pinta); pinta();
+  }
+}
