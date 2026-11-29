@@ -566,3 +566,6 @@ html.hf-glitch .hf-neon{transform:translateX(var(--hf-gx,0));filter:hue-rotate(v
   .sel-tag,.sel-med{display:none}
   .sel{opacity:.55}
 }
+/* 29-nov (P2: «en el neón salen dos C»): el glitch movía la C de neón y asomaba la C de la sudadera debajo. El logo solo parpadea, sin moverse. */
+.hf-neon .hn-logo{animation-name:hnFlick}
+@keyframes hnFlick{0%,90%,100%{opacity:1}91%{opacity:.35}92.5%{opacity:.8}94%{opacity:.2}95.5%{opacity:1}}
