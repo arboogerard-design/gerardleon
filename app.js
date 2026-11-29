@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=16').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=17').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -338,7 +338,7 @@ setInterval(() => {
       pend = false;
       const movilHF = innerWidth <= 820;
       // en el móvil la foto va arriba y el texto sube por encima: la cara se destapa en el primer tramo, mientras se ve
-      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.3 : ini.offsetHeight * 0.7), 0, 1);
+      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.27 : ini.offsetHeight * 0.7), 0, 1);
       const m = 1 - suave(0.08, 0.32, p);
       // glitch mientras se apaga
       const g = p > 0.06 && p < 0.34;
@@ -350,7 +350,7 @@ setInterval(() => {
       hf.style.setProperty('--hf-s', (1 + p * 0.06).toFixed(4));
       // la foto queda fija mientras se destapa la cara y luego se funde al entrar la siguiente sección
       const q = scrollY / Math.max(1, ini.offsetHeight);
-      const o = movilHF ? 1 : 1 - suave(0.55, 0.95, q);
+      const o = movilHF ? 1 - suave(0.32, 0.7, scrollY / innerHeight) : 1 - suave(0.55, 0.95, q);
       hf.style.opacity = o.toFixed(3); hf.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     };
     addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
