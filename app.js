@@ -193,7 +193,11 @@ const io = new IntersectionObserver(es => {
     if (parado) { todoHecho(e.target); continue; }
     guias(e.target);
     const pend = [...e.target.querySelectorAll('.b:not(.hecho)')];
-    if (pend.length) { cola.push(...pend); repartir(); }
+    // Revisor 29-nov: bajando rápido, un titular tardaba 5 s en salir (cola de toda la página). Lo que se ve va primero y nunca espera más de 1,3 s.
+    if (pend.length) {
+      cola.unshift(...pend); repartir();
+      const sec = e.target; setTimeout(() => sec.querySelectorAll('.b:not(.hecho)').forEach(b => { b.classList.add('hecho'); contar(b); }), 1300);
+    }
     else repasar(e.target);
   }
 }, { threshold: .18, rootMargin: '0px 0px -8% 0px' });
@@ -208,7 +212,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=20').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=22').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */

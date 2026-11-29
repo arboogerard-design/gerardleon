@@ -559,3 +559,10 @@ html.hf-glitch .hf-neon{transform:translateX(var(--hf-gx,0));filter:hue-rotate(v
 
 /* Gerard 29-nov: en el móvil el chat del iPhone no dejaba bajar la página; con el dedo se mueve la página y el chat baja solo */
 @media (pointer:coarse){.wa-chat{overflow-y:hidden;overscroll-behavior:auto;touch-action:pan-y}}
+
+/* Revisor 29-nov (390 px): en el móvil los paneles 3D blancos pasaban por detrás del texto (Nolessia, Cobari) y las marcas de los agentes tapaban titulares */
+@media (max-width:700px){
+  .velo::before{inset:-64px -16px -24px;background:rgba(12,7,8,.86);border-radius:26px;filter:blur(12px)}
+  .sel-tag,.sel-med{display:none}
+  .sel{opacity:.55}
+}
