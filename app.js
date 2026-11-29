@@ -208,7 +208,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=9').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=10').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -304,4 +304,11 @@ if (!H.classList.contains('monta')) {
       s.querySelectorAll('.b:not(.hecho)').forEach(b => { b.classList.add('hecho', 'ya'); contar(b); });
     }), Math.max(0, 4000 - performance.now()));
   });
+}
+
+/* Bugs 29-nov: la barra de agentes solo en el inicio (tapaba botones y textos al bajar, sobre todo en el móvil). */
+{
+  const ini = document.getElementById('inicio');
+  const ver = () => { const r = ini ? ini.getBoundingClientRect() : { bottom: 0 }; H.classList.toggle('barra-fuera', r.bottom < innerHeight * 0.55); };
+  addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
 }

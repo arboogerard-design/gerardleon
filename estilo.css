@@ -494,3 +494,10 @@ html.con-scroll .cab{background:rgba(12,7,8,.74);box-shadow:0 1px 0 rgba(244,232
   .movil-3d-auto{animation:none;transform:perspective(1400px) rotateY(-8deg) rotateX(3deg)}
   .flota::after{animation:none}
 }
+
+/* Bugs 29-nov (Gerard «busca bugs, versión móvil y PC»): la barra de agentes tapaba el botón del inicio, la caja de escribir de la demo y el pie.
+   Ahora solo se ve en el inicio; al bajar se esconde. El pie deja hueco por si acaso. */
+.barra{transition:opacity .35s ease,transform .35s ease}
+html.barra-fuera .barra{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(24px)}
+.pie{padding-bottom:72px}
+@media (max-width:700px){.barra{display:none}}
