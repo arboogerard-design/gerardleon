@@ -1,57 +1,81 @@
-# Texto de la landing V3 · calco del reel DgSvGphgqiP (@am1k.sm) · cada palabra de la página sale de aquí
-Petición (Gerard, 29-nov 00:3x, vía coordinador): «mi landing quiero que sea como la que le acabo de pasar a Andy» (reel https://www.instagram.com/p/DgSvGphgqiP/, «This is how AI agents gather my story into one»).
-Antes (29-nov 00h): «No me gusta nada mi landing, no la veo cinematográfica ni top…»; (29-nov) «Se puede mejorar mucho más, sorpréndeme».
-Ángulo: la página se monta delante de ti con 12 agentes; eso mismo es lo que Gerard vende.
-Fuentes entre corchetes (no salen en la página). Sin cifras, reseñas ni fechas inventadas.
+# Texto de la landing V5 3D · cada palabra de la página sale de aquí
+Petición (Gerard, 29-nov, literal): «el copy y el ángulo de mi landing no me convence, porque me has puesto fugas de escape para que visiten Nolessia y visiten los proyectos que he hecho y prefiero que se vea en la web y ya está» · «veo mucho la típica web hecha con IA» · «falta como animaciones, como Three.js… que se giren las pantallas y todos los punteros… el túnel» · después: «mi landing lo que tiene que hacer es empujar a la gente hacia Clipeya y a contratar mis servicios… está muy bien que regalemos cositas, pero eso en los posts».
+Ángulo: problema del negocio → lo que monto → pruebas vistas dentro de la web (pantallas 3D) → contratar.
+Salidas permitidas: WhatsApp «AGENTE» y la web de Clipeya. Ninguna otra. Sin regalos, sin precios, sin cifras inventadas.
+Fuentes entre corchetes (no salen en la página).
 
-## Carga (calco: anillo de 12 puntos, «100 %», «BOOTING AGENTS 12/12», barra y 12 pastillas)
-- 000 % · ARRANCANDO AGENTES 00/12
-- Agentes (12): Claude, Constructor, Maqueta, Copy, Paleta, Tipos, Revisor, Motion, Docs, Índice, QA, Lector [Claude y Constructor/Revisor/Lector = agentes que usamos de verdad: constructor-web, revisor-web, lector; el resto calca los oficios del referente]
+## Carga (igual que V3/V4, calco del reel DgSvGphgqiP)
+- 000 % · ARRANCANDO AGENTES 00/12 · 12 pastillas (Claude, Constructor, Maqueta, Copy, Paleta, Tipos, Revisor, Motion, Docs, Índice, QA, Lector)
 
-## Barra de abajo (calco: «12 agents online · Stop · 1x · Tour · ↻»)
+## Barra de abajo (igual)
 - 12 agentes en línea · Parar / Seguir · 1x / 2x · Tour · Volver a montar
 
+## Vuelta 2 (29-nov, revisor 5,8 + Gerard «textos que apenas se leen… demasiados punteros… más suave»)
+- Fuera los rótulos «01 El problema…», las tarjetas, «Arrastra para mirarla» y las etiquetas mono. Fuente display: Archivo condensada.
+- En Qué monto, en cada trabajo y en el túnel: «Escríbeme AGENTE» (wa.me) y «Conoce Clipeya» (discreto).
+- Material sin datos personales ni importes: Cobari hasta 6,75 s (antes de «Quiénes somos»), Nolessia sin precios ni email.
+
 ## Cabecera
-- GL · Sobre mí · Trabajos · Experiencia · Servicios · Regalos · Herramientas · Contacto · Pantalla completa
+- GL · El problema · Qué monto · Trabajos · Cómo empezamos · Contacto · botón «Escríbeme» (wa.me AGENTE) · Pantalla completa
 
 ## Inicio
 - Cofundador de Clipeya AI Lab [bio IG «Cofundador de @clipeya»; web Clipeya «AI Lab»]
 - H1: Gerard / León
-- Monto agentes IA para negocios: WhatsApp 24 h, webs y tiendas automáticas. [bio IG «Agentes IA que quitan faena a tu negocio», «WhatsApp 24 h, webs y tiendas automáticas»]
-- Botones: Ver trabajos · Escríbeme (→ wa.me AGENTE)
-- Imagen: avatar Pixar de Gerard recortado [caras_gerard/avatar_3estilos_v1.png, el de la izquierda]
+- Monto agentes de IA para negocios. [bio IG «Agentes IA que quitan faena a tu negocio»]
+- Tu WhatsApp contesta 24 h y lo ves todo en un panel. [bio IG «WhatsApp 24 h»; TARIFAS «WhatsApp con IA», «CRM y panel»]
+- Botones: Escríbeme AGENTE (→ wa.me AGENTE) · Ver trabajos ↓
+- Imagen: foto real de Gerard (la de V4)
 
-## 01 · Sobre mí.
-- Tarjeta: «Lo monto yo, con un equipo de agentes IA» / «Soy cofundador de Clipeya AI Lab. Monto webs, tiendas Shopify, bots de WhatsApp y paneles para negocios.» / «Esta página la han montado mis agentes delante de ti. Con tu negocio hago lo mismo: escríbeme AGENTE y vemos tu caso.» [bio IG «Escríbeme AGENTE y vemos tu caso»]
-- Cifra 1: 24 h · WhatsApp que contesta a tus clientes a cualquier hora [bio IG]
-- Cifra 2: 12 · agentes montando esta página ahora mismo [la propia página]
+## 01 · El problema
+- Te escriben. Nadie contesta.
+- Un mensaje a las once de la noche que nadie lee.
+- Alguien pregunta el precio y se va con otro.
+- Las citas, apuntadas en una libreta.
+- Eso se arregla.
+[escenas de negocio local sin cifras; foco del brief: clínicas, peluquerías, tiendas]
 
-## 02 · Trabajos.
-- Cobari · Web para electricista · En vivo · «Recorres la casa cuarto a cuarto y pides presupuesto por WhatsApp.» · Web · WhatsApp · Presupuestos · Abrir ↗ https://clipeya.github.io/demos/cobari/ [200, 29-nov]
-- Panel de clientes · Clipeya AI Lab · Grabación real · «Cada negocio con sus fallos medidos y lo que toca hacer hoy. Datos difuminados.» · CRM · Panel · Automatización [web Clipeya v9]
-- Nolessia · Tienda propia · En vivo · «Tienda de cuidado de la piel pensada para comprar desde el móvil.» · Shopify · Móvil · Abrir tienda ↗ https://nolessia.com [200, 29-nov]
+## 02 · Qué monto (4 familias de TARIFAS.json, sin precios)
+- Lo primero: WhatsApp con IA y su panel. · Escríbeme AGENTE · Conoce Clipeya · Para clínicas, peluquerías y tiendas. [brief del coordinador, foco actual]
+- Conversaciones: WhatsApp con IA · Bot de WhatsApp · ManyChat en Instagram · Emails automáticos
+- Webs y tiendas: Web élite · Tienda Shopify · Landing de venta · Embudo de venta
+- CRM y agentes: CRM y panel · Agente de IA a medida
+- Contenido y anuncios: Fotos de producto · Vídeos · Redes y reels · Anuncios de Meta
+[nombres de TARIFAS.json: whatsapp_ia, bot_whatsapp, manychat, emails, web_elite, tienda_elite, landing, embudo, crm, agente_ia, fotos_ia, videos_ia, redes_ia, anuncios_meta; «IA» quitado de fotos/vídeos/redes por la regla «no decir que lo hace la IA»]
 
-## 03 · Experiencia. (línea de tiempo; sin fechas: no las tengo con fuente)
-- Ahora · Cofundador · Clipeya AI Lab · Webs élite y tiendas Shopify · Bot de WhatsApp y WhatsApp con IA · ManyChat para Instagram · CRM y panel de clientes · Embudos y emails automáticos [nombres de TARIFAS.json]
-- Ahora · Tienda propia · Nolessia · Cuidado de la piel · Pensada para comprar desde el móvil
-- Ahora · Marca personal · @gerardleon.ai · Regalos gratis: skills, PDF y prompts [página regalos, 200]
+## 02b · V6 · Demo de WhatsApp en vivo (después de «Qué monto»)
+Petición: «una demo de WhatsApp en vivo dentro de la web: un móvil 3D con un chat de ejemplo de una peluquería o una clínica; el visitante escribe y el agente contesta solo» (Gerard: «ok»).
+- H2: Escríbele. / Te contesta solo.
+- Esto es lo que monto para tu negocio.
+- Contesta 24 h. También en domingo. [bio IG «WhatsApp 24 h»]
+- Da hora, precios y dirección sin que cojas el móvil.
+- Lo apunta todo en un panel. [TARIFAS «CRM y panel»]
+- Si piden una persona, te avisa.
+- Botón: Escríbeme AGENTE → https://wa.me/34623581270?text=AGENTE
+- Rótulo: Ejemplo · Peluquería inventada · precios de ejemplo
+- Móvil (EJEMPLO): Peluquería Alba · en línea / escribiendo… · «Hoy» · «Chat de ejemplo. Las respuestas salen de un guion, sin coste.»
+- Saludo: Hola, soy el asistente de Peluquería Alba. ¿Te busco hora, te digo precios o dónde estamos?
+- Mensajes rápidos: ¿Tenéis hora mañana? · ¿Cuánto cuesta un corte? · ¿Dónde estáis? · Quiero hablar con una persona
+- Respuestas (guion en demo.js; TODO de EJEMPLO): huecos 10:30, 13:00 y 17:45 · «Precios de ejemplo: corte, 18 €. Corte y peinado, 25 €. Tinte, desde 35 €.» · «calle Mayor, 12, al lado de la farmacia (dirección de ejemplo)» · martes a sábado de 9:30 a 20:00 · «Claro. Aviso a Laura ahora mismo.» · por defecto «Te leo. Puedo buscarte hora, decirte precios o dónde estamos. Si prefieres, aviso a Laura y te escribe ella.»
+- Tu panel: Citas · Preguntas · Avisos a Laura (contadores que suben con la conversación)
+- Menú: «Pruébalo» (#demo)
 
-## 04 · Servicios. (calco de EDUCATION: 2 tarjetas con cifra azul + lista a la derecha)
-- Webs y tiendas · Web élite y tienda Shopify · Pensadas para vender desde el móvil · En vivo / Cobari y Nolessia
-- WhatsApp e Instagram · Bot de WhatsApp y ManyChat · Contesta y agenda por ti · 24 h / al día
-- Lista «También monto»: Landing de venta · Embudo de venta · Emails automáticos · CRM y panel · Agente de IA a medida · Anuncios de Meta [TARIFAS.json]
+## 03 · Trabajos (se ven aquí, sin enlaces)
+- Cobari · Web para un electricista · Grabación real, datos de ejemplo · «Recorres la casa cuarto a cuarto y pides presupuesto por WhatsApp.» · Web · WhatsApp · Presupuestos [V4; la demo lleva el aviso «casos, cifras y reseñas de ejemplo»]
+- Panel de clientes · Clipeya AI Lab · Grabación real, datos difuminados · «Cada negocio con sus fallos medidos y lo que toca hacer hoy.» · CRM · Panel · Automatización [V4]
+- Nolessia · Mi tienda · Grabación real · «Cuidado de la piel. Pensada para comprar desde el móvil.» · Shopify · Móvil [V4]
+- Debajo de cada trabajo: Escríbeme AGENTE · Conoce Clipeya
 
-## 05 · Regalos. (calco de BEYOND WORK)
-- @gerardleon.ai · Regalos gratis · «Lo que uso yo, para copiar y pegar.» · Skill segura · PDF · Responde WhatsApp · Prompts motion · Abrir regalos ↗ https://arboogerard-design.github.io/regalos/ [200; secciones de la página]
-- Instagram · @gerardleon.ai · «Escríbeme AGENTE y vemos tu caso.» · Abrir Instagram ↗ https://instagram.com/gerardleon.ai
-
-## 06 · Herramientas.
-- Claude Code · n8n · Shopify · WhatsApp · Meta · Gemini · Python · Django · GitHub · FFmpeg · Codex [las que usamos: CLAUDE.md, HERRAMIENTAS, CRM_DJANGO]
-- Pastillas: Agentes IA · Automatizaciones · ManyChat · GoHighLevel · Prompts
+## 04 · Cómo empezamos (túnel)
+- 1 · Me escribes AGENTE.
+- 2 · Vemos tu caso. [bio IG «Escríbeme AGENTE y vemos tu caso»]
+- 3 · Lo monto y te lo dejo funcionando.
+- Escríbeme AGENTE · Conoce Clipeya
 
 ## Contacto
-- Contacto · Mis contactos
-- WhatsApp · Escríbeme AGENTE · botón «Abrir WhatsApp» → https://wa.me/34623581270?text=AGENTE
-- Instagram · @gerardleon.ai · Abrir ↗
-- Regalos · Página de regalos · Abrir ↗
-- Pie: Gerard León · Página montada por 12 agentes
+- ¿Hablamos?
+- Escríbeme AGENTE
+- y vemos tu caso.
+- Botón principal: Escríbeme AGENTE (WhatsApp) → https://wa.me/34623581270?text=AGENTE
+- Botón secundario: Conoce Clipeya AI Lab ↗ → https://arboogerard-design.github.io/clipeya-web/ [web viva v9 según TABLERO/faenas.json, 200 el 28-nov; la confirma el coordinador]
+- V6 · iPhone flotante a la derecha (dentro del portal dorado; en móvil, bajo la tarjeta), rotulado «Ejemplo». Petición de Gerard: «aquí podríamos poner un iPhone flotando con una conversación de WhatsApp hablando sola». Conversación en bucle (EJEMPLO): «Hola, ¿tenéis hora el sábado por la mañana?» · «Hola. El sábado tengo libre a las 10:30 y a las 12:00. ¿Cuál te guardo?» · «La de las 10:30» · «Hecho. Te guardo el sábado a las 10:30.» · «Te mando un recordatorio el viernes. Si no puedes venir, me escribes y la cambio.» · «Genial, gracias»
+- Pie: Gerard León · Cofundador de Clipeya AI Lab · Página montada por 12 agentes
