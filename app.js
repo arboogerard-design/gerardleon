@@ -339,39 +339,48 @@ setInterval(() => {
     const suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     let pend = false;
     const vD = hf.querySelector('.hf-d .hf-v'), vM = hf.querySelector('.hf-m .hf-v');
-    const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadedmetadata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
-    let vObj = 0, vCur = 0, vAct = null, vBucle = false, vUlt = 0;
-    const sigue = (ahora) => {
-      const dt = Math.min(0.25, (ahora - vUlt) / 1000); vUlt = ahora;
-      if (vAct && vAct.seeking) { requestAnimationFrame(sigue); return; }   // no adelantar mientras el fotograma anterior no se ha pintado
-      // 29-nov: en PC con el 3D el bucle iba lento y el vídeo se quedaba atrás (0,9 s de 3,4 al fundirse). Va por tiempo, a 2,2x como mucho, y si se queda a más de 0,7 s salta
-      const d = vObj - vCur, tope = (Math.abs(d) > 0.6 ? 3.2 : 1.8) * dt;   // si se queda atrás acelera, sin saltar
-      vCur += Math.max(-tope, Math.min(tope, d * 0.16 + Math.sign(d) * 0.002));
-      if (Math.abs(vObj - vCur) < 0.004) vCur = vObj;
-      if (vAct && !vAct.seeking && Math.abs(vAct.currentTime - vCur) > 0.008) vAct.currentTime = vCur;
-      if (vCur !== vObj || (vAct && vAct.seeking)) requestAnimationFrame(sigue); else vBucle = false;
-    };
+    const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadeddata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
+    let fuera = false, tGlitch = 0, tGesto = 0, tVuelta = 0;
     const pinta = () => {
       pend = false;
       const movilHF = innerWidth <= 820;
       // en el móvil la foto va arriba y el texto sube por encima: la cara se destapa en el primer tramo, mientras se ve
       const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.4 : ini.offsetHeight * 0.7), 0, 1);
-      const m = 1 - suave(0.03, 0.16, p);
-      // glitch mientras se apaga
-      const g = p > 0.02 && p < 0.2;
-      // V8: el vídeo de Veo entra durante el glitch y el scroll lo mueve (capucha → cara)
+      // 1-dic (Gerard: «el cambio es muy brusco, no parece real el movimiento»): el gesto ya no va atado al scroll.
+      // Al empezar a bajar, el neón se apaga con un glitch corto y el vídeo se reproduce SOLO, a velocidad de gesto real, hasta el final.
+      // Al volver arriba del todo, el vídeo se funde y vuelve la capucha con el neón.
       const v = movilHF ? vM : vD;
-      if (v && v.readyState >= 1 && v.duration) {
-        hf.style.setProperty('--hf-v', suave(0.1, 0.18, p).toFixed(3));
-        // Gerard 29-nov «se ve estático pam pam pam»: el vídeo no salta al fotograma del scroll, lo persigue suave a ritmo de gesto real
-        vObj = suave(0.16, 0.72, p) * (v.duration - 0.05); vAct = v;
-        if (!vBucle) { vBucle = true; vUlt = performance.now(); requestAnimationFrame(sigue); }
-      } else hf.style.setProperty('--hf-v', '0');
-      H.classList.toggle('hf-glitch', g);
-      hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
-      hf.style.setProperty('--hf-gx', g ? ((Math.random() - .5) * 18).toFixed(1) + 'px' : '0px');
-      hf.style.setProperty('--hf-h', g ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
-      hf.style.setProperty('--hf-b', (v && v.duration) ? '0' : suave(0.22, 0.62, p).toFixed(3));
+      const listo = v && v.readyState >= 2 && v.duration;
+      if (listo) {
+        if (p > 0.05 && !fuera) {
+          fuera = true; clearTimeout(tVuelta);
+          H.classList.add('hf-glitch'); let n = 0;
+          clearInterval(tGlitch); tGlitch = setInterval(() => {
+            n++;
+            hf.style.setProperty('--hf-m', (Math.random() < 0.4 ? 0.1 : Math.max(0, 1 - n / 7)).toFixed(2));
+            hf.style.setProperty('--hf-gx', ((Math.random() - .5) * 16).toFixed(1) + 'px');
+            hf.style.setProperty('--hf-h', (Math.random() * 40 - 20).toFixed(0) + 'deg');
+            if (n >= 7) { clearInterval(tGlitch); H.classList.remove('hf-glitch'); hf.style.setProperty('--hf-m', '0'); hf.style.setProperty('--hf-gx', '0px'); hf.style.setProperty('--hf-h', '0deg'); }
+          }, 60);
+          try { v.currentTime = 0; } catch (e) {}
+          hf.style.setProperty('--hf-v', '1');
+          tGesto = setTimeout(() => { v.playbackRate = 0.85; const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.currentTime = v.duration - 0.05; }); }, 380);
+        } else if (p < 0.015 && fuera) {
+          fuera = false; clearTimeout(tGesto); clearInterval(tGlitch); H.classList.remove('hf-glitch');
+          v.pause(); hf.style.setProperty('--hf-v', '0'); hf.style.setProperty('--hf-m', '1'); hf.style.setProperty('--hf-gx', '0px'); hf.style.setProperty('--hf-h', '0deg');
+          tVuelta = setTimeout(() => { try { v.currentTime = 0; } catch (e) {} }, 500);
+        }
+        hf.style.setProperty('--hf-b', '0');
+      } else {
+        // sin vídeo (aún cargando o no se puede): fundido de la foto con capucha a la foto con cara, como antes
+        const m = 1 - suave(0.03, 0.16, p), g = p > 0.02 && p < 0.2;
+        hf.style.setProperty('--hf-v', '0');
+        H.classList.toggle('hf-glitch', g);
+        hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
+        hf.style.setProperty('--hf-gx', g ? ((Math.random() - .5) * 18).toFixed(1) + 'px' : '0px');
+        hf.style.setProperty('--hf-h', g ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
+        hf.style.setProperty('--hf-b', suave(0.22, 0.62, p).toFixed(3));
+      }
       hf.style.setProperty('--hf-s', (1 + p * 0.06).toFixed(4));
       // la foto queda fija mientras se destapa la cara y luego se funde al entrar la siguiente sección
       const q = scrollY / Math.max(1, ini.offsetHeight);
