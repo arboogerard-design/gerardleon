@@ -212,7 +212,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=23').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=24').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */
@@ -501,5 +501,72 @@ setInterval(() => {
   } else if (hf) {
     // sin GSAP (no ha cargado): la foto con capucha queda quieta y la página baja normal
     hf.style.setProperty('--hf-m', '1');
+  }
+}
+
+/* V11 (7-dic) · «más tralla»: secciones FIJAS con scroll fuera de la entrada (la entrada V9 no se toca).
+   - #ensena: la frase se enciende palabra a palabra (tipo cinético, referente Mat Voyce) y luego entran las 4 cosas.
+   - #prueba: el número sube hasta 1.296 (dato medido) y los reels pasan de lado (ritmo de Minh Pham).
+   - #clipeya: cinta de tipo gigante que corre con el scroll.
+   Solo opacidad y transform. Con movimiento reducido o sin GSAP todo queda quieto y visible. */
+{
+  const G = window.gsap, ST = window.ScrollTrigger;
+  const frase = document.querySelector('[data-cinetica]');
+  // partir la frase en palabras sin perder el resaltado
+  const partir = (el) => {
+    [...el.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+          const s = document.createElement('span'); s.className = 'pal'; s.textContent = t; f.appendChild(s);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) partir(n);
+    });
+  };
+  const miles = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  if (G && ST && !reducido) {
+    if (frase) frase.setAttribute('aria-label', frase.textContent.trim());
+    if (frase) partir(frase);
+    const mm = G.matchMedia();
+    mm.add({ pc: '(min-width: 821px)', movil: '(max-width: 820px)' }, (c) => {
+      const pc = c.conditions.pc;
+      // QUÉ ENSEÑO
+      const ens = document.getElementById('ensena');
+      if (ens && frase) {
+        const pals = frase.querySelectorAll('.pal');
+        const items = ens.querySelectorAll('.ens-lista li, .ens-cta');
+        const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+          trigger: ens, start: 'top top', end: pc ? '+=130%' : '+=110%', pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+        tl.fromTo(pals, { opacity: 0.12, yPercent: 18 }, { opacity: 1, yPercent: 0, stagger: 0.06, duration: 0.3 })
+          .fromTo(items, { opacity: 0, y: 28 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.3, ease: 'power2.out' }, '-=0.05')
+          .to({}, { duration: 0.25 });
+      }
+      // PRUEBA REAL
+      const pr = document.getElementById('prueba');
+      const cuenta = pr && pr.querySelector('.pr-cuenta');
+      const pista = pr && pr.querySelector('.pr-pista');
+      const reels = pr && pr.querySelector('.pr-reels');
+      if (pr && cuenta && pista && reels) {
+        const hasta = +cuenta.dataset.hasta || 0;
+        const n = { v: 0 };
+        const despl = () => -Math.max(0, reels.scrollWidth - pista.clientWidth);
+        const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+          trigger: pr, start: 'top top', end: pc ? '+=150%' : '+=140%', pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+        tl.fromTo(n, { v: 0 }, { v: hasta, duration: 0.45, ease: 'power1.out', onUpdate: () => { cuenta.textContent = miles(n.v); } }, 0)
+          .fromTo(pr.querySelectorAll('.pr-que, .pr-fuente'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.2 }, 0.2)
+          .fromTo(reels, { x: () => (pc ? 160 : 40) }, { x: () => (pc ? 0 : Math.min(0, despl())), duration: pc ? 0.5 : 0.8, ease: pc ? 'power2.out' : 'none' }, 0.1)
+          .fromTo(reels.children, { opacity: 0.25 }, { opacity: 1, stagger: 0.07, duration: 0.25 }, 0.1)
+          .to({}, { duration: 0.15 });
+        return () => { cuenta.textContent = miles(hasta); };
+      }
+    });
+    // CINTA DE CLIPEYA (sin fijar)
+    const cinta = document.querySelector('.cl-cinta-in');
+    if (cinta) G.fromTo(cinta, { xPercent: 0 }, { xPercent: -50, ease: 'none',
+      scrollTrigger: { trigger: '#clipeya', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    addEventListener('load', () => ST.refresh(), { once: true });
   }
 }

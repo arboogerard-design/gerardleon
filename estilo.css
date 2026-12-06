@@ -624,3 +624,94 @@ html.hf-entrada .barra{opacity:0!important;visibility:hidden!important;pointer-e
 .barra{transition:opacity .6s ease,transform .35s ease}
 /* Vuelta 4: «Te escriben» entra justo al acabar el fundido del inicio, sin hueco: se monta encima del final del tramo fijo */
 .tras-inicio{margin-top:-100vh;margin-top:-100svh}
+
+/* ===== V10 (7-dic) · Resto de la landing: ángulo «te enseño a montarlo», regalos, casos con rótulo, el paso a Clipeya y proceso de 4 pasos.
+   Referentes medidos en WEB_GERARDLEON_LANDING_07DIC/REFERENTES.md (Nate Herk, Morningside, Dan Martell, Allie K. Miller…). La entrada no se toca. */
+.regalos{display:flex;align-items:center}
+.rg-in{display:grid;grid-template-columns:minmax(0,600px) 1fr}
+.rg-txt .h-grande{margin-bottom:clamp(22px,3.4vh,40px)}
+.rg-lista{list-style:none;counter-reset:none;margin:0 0 18px;border-bottom:1px solid var(--linea)}
+.rg-lista li{border-top:1px solid var(--linea)}
+.rg-item{display:grid;grid-template-columns:44px 1fr 40px;align-items:center;gap:14px;padding:14px 4px;min-height:64px;color:var(--tx);text-decoration:none;
+  transition:background .5s var(--curva),padding .5s var(--curva)}
+.rg-item:hover,.rg-item:focus-visible{background:linear-gradient(90deg,rgba(201,58,110,.16),rgba(201,58,110,0));padding-left:12px}
+.rg-n{font:500 13px var(--mono);color:var(--tx3);letter-spacing:.08em}
+.rg-t strong{display:block;font:600 clamp(17px,1.3vw,20px)/1.25 var(--sans);color:var(--crema)}
+.rg-t span:not(.rosa){display:block;font:300 15px/1.45 var(--sans);color:var(--tx2);margin-top:3px}
+.rg-f{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--linea);color:var(--tx2);font-size:14px;transition:transform .5s var(--curva2),border-color .5s,color .5s}
+.rg-item:hover .rg-f{transform:translate(2px,-2px);border-color:var(--rosa2);color:var(--rosa2)}
+.rg-mini{display:none}
+/* sin 3D o en el móvil, cada regalo lleva su portada al lado (en el PC con 3D, las portadas flotan en el anillo) */
+html.sin3d .rg-item,.rg-item{position:relative}
+html.sin3d .rg-in{grid-template-columns:minmax(0,760px)}
+html.sin3d .rg-item{grid-template-columns:44px 96px 1fr 40px}
+html.sin3d .rg-mini{display:block;width:96px;height:auto;aspect-ratio:616/504;border-radius:8px;border:1px solid var(--linea);grid-column:2;grid-row:1}
+html.sin3d .rg-n{grid-column:1;grid-row:1} html.sin3d .rg-t{grid-column:3;grid-row:1} html.sin3d .rg-f{grid-column:4;grid-row:1}
+.cl-garantias{list-style:none;margin:0 0 30px;max-width:46ch}
+.cl-garantias li{position:relative;padding:10px 0 10px 26px;font:300 16px/1.5 var(--sans);color:var(--tx2)}
+.cl-garantias li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:1px;background:var(--oro)}
+.caso-n{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2);margin-bottom:14px}
+.tunel-nota{font:300 15px/1.5 var(--sans);color:var(--tx2);max-width:44ch;margin:-14px 0 26px}
+.pie .lnk{min-height:auto;font-size:14px}
+@media (max-width:820px){
+  .rg-in{grid-template-columns:1fr}
+  .rg-item{grid-template-columns:30px 78px 1fr 28px;gap:12px;padding:12px 0}
+  .rg-mini{display:block;width:78px;height:auto;aspect-ratio:616/504;border-radius:8px;border:1px solid var(--linea);grid-column:2;grid-row:1}
+  .rg-n{grid-column:1;grid-row:1} .rg-t{grid-column:3;grid-row:1} .rg-f{grid-column:4;grid-row:1;width:28px;height:28px;font-size:12px}
+  .rg-t span:not(.rosa){font-size:14px}
+  .rg-item:hover,.rg-item:focus-visible{padding-left:0}
+  #servicios .serv-in,#clipeya .serv-in{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.rg-item,.rg-f{transition:none}}
+
+/* ===== V11 (7-dic · «más tralla, algo más élite») · secciones fijas con scroll: frase cinética, prueba real con contador, cinta de Clipeya.
+   Referentes élite medidos: Mat Voyce (tipo cinético), Minh Pham (GSAP sobre 3D, ritmo), Oryzo (cámara que avanza). Solo opacidad y transform. */
+.ensena{display:flex;align-items:center;min-height:100svh;padding:clamp(96px,12vh,140px) 0 clamp(48px,7vh,80px)}
+.ens-in{position:relative;z-index:1}
+.ens-in::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 35% 50%,rgba(12,7,8,.86),rgba(12,7,8,.55) 60%,rgba(12,7,8,0))}
+.ens-ceja{margin-bottom:clamp(16px,2.4vh,26px)}
+.ens-frase{font-family:var(--display);font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:-.005em;
+  font-size:clamp(44px,6.6vw,112px);line-height:.9;max-width:16ch;margin-bottom:clamp(28px,4.6vh,52px);text-shadow:0 2px 3px rgba(12,7,8,.6)}
+.ens-frase .pal{display:inline-block;will-change:opacity,transform}
+.ens-lista{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);margin-bottom:clamp(24px,3.6vh,40px);max-width:1080px}
+.ens-lista li{border-top:1px solid rgba(212,175,55,.45);padding-top:14px;font:300 clamp(16px,1.25vw,19px)/1.4 var(--sans);color:var(--tx)}
+.ens-n{display:block;font:500 12px var(--mono);letter-spacing:.16em;color:var(--oro);margin-bottom:8px}
+.prueba{display:flex;align-items:center;min-height:100svh;padding:clamp(96px,12vh,130px) 0 clamp(40px,6vh,70px)}
+.pr-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,72px);align-items:center;position:relative;z-index:1}
+.prueba{background:radial-gradient(60% 80% at 22% 50%,rgba(12,7,8,.82),rgba(12,7,8,.35) 70%,rgba(12,7,8,0))}
+.pr-num{font-family:var(--display);font-weight:800;font-stretch:66%;font-size:clamp(110px,15vw,250px);line-height:.82;letter-spacing:-.02em;color:var(--oro);
+  font-variant-numeric:tabular-nums;margin:6px 0 18px;text-shadow:0 0 60px rgba(212,175,55,.18)}
+.pr-que{font:300 clamp(19px,1.6vw,24px)/1.4 var(--sans);color:var(--crema);max-width:26ch;margin-bottom:14px}
+.pr-fuente{font:400 13px/1.5 var(--mono);color:var(--tx3);max-width:40ch}
+.pr-pista{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.pr-reels{list-style:none;display:flex;gap:16px;width:max-content;padding:8px 2%;will-change:transform}
+.pr-reel{display:block;width:clamp(110px,8.8vw,150px);color:var(--tx);text-decoration:none}
+.pr-reel img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--linea);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .7s var(--curva2),border-color .7s}
+.pr-reel:hover img{transform:translateY(-6px);border-color:rgba(212,175,55,.6)}
+.pr-reel-top img{border-color:rgba(212,175,55,.7);box-shadow:0 0 0 1px rgba(212,175,55,.35),0 30px 70px -26px rgba(212,175,55,.35)}
+.pr-t{display:block;font:500 14px/1.35 var(--sans);margin-top:12px}
+.pr-d{display:block;font:400 12px var(--mono);color:var(--tx3);margin-top:4px}
+.cl-cinta{position:absolute;left:0;right:0;top:clamp(70px,9vh,110px);overflow:hidden;pointer-events:none;z-index:0;opacity:.9}
+.cl-cinta-in{display:flex;width:max-content;will-change:transform}
+.cl-cinta span{font-family:var(--display);font-weight:800;font-stretch:66%;text-transform:uppercase;white-space:nowrap;
+  font-size:clamp(90px,13vw,210px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,175,55,.4)}
+#clipeya{overflow:hidden}
+#clipeya .caja{position:relative;z-index:1}
+@media (max-width:820px){
+  .ensena{padding-top:88px}
+  .ens-frase{font-size:clamp(40px,12.6vw,62px);max-width:none}
+  .ens-lista{grid-template-columns:1fr 1fr;gap:14px 16px}
+  .ens-lista li{font-size:15px;padding-top:10px}
+  .prueba{padding-top:84px}
+  .pr-in{grid-template-columns:1fr;gap:22px}
+  .pr-num{font-size:clamp(96px,30vw,140px);margin-bottom:10px}
+  .pr-que{font-size:18px}
+  .pr-reels{gap:14px;padding:8px 0}
+  .pr-reel{width:calc((100vw - 62px) / 2);max-width:220px}
+  .pr-pista{-webkit-mask-image:none;mask-image:none}
+  .cl-cinta{top:8px}
+  .cl-cinta span{font-size:clamp(64px,18vw,90px)}
+}
+@media (max-width:820px) and (max-height:700px){.ens-frase{font-size:clamp(32px,9vw,44px)}.pr-reel{width:34vw}}
+@media (prefers-reduced-motion:reduce){.pr-reel img{transition:none}}

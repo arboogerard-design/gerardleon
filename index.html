@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/heroA.webp" media="(min-width:821px)" fetchpriority="high"><link rel="preload" as="image" href="media/heroA_m.webp" media="(max-width:820px)" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=29">
+<link rel="stylesheet" href="estilo.css?v=33">
 <script>document.documentElement.classList.add('js','monta');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('cargado')){h.classList.remove('monta');h.classList.add('cargado')}},4000)</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
   <div class="caja cab-in">
     <a class="logo" href="#inicio" aria-label="Gerard León, inicio">GL</a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#problema">El problema</a><a href="#servicios">Qué monto</a><a href="#demo">Pruébalo</a><a href="#cobari">Trabajos</a><a href="#como">Cómo empezamos</a><a href="#contacto">Contacto</a>
+      <a href="#ensena">Qué enseño</a><a href="#prueba">Resultados</a><a href="#regalos">Regalos</a><a href="#demo">Pruébalo</a><a href="#cobari">Casos</a><a href="#clipeya">Clipeya</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="cab-cta" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener">Escríbeme</a>
     <button class="pcompleta" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
@@ -78,6 +78,72 @@
     </div>
   </section>
 
+
+  <!-- QUÉ ENSEÑO · V11 (7-dic, «más tralla, algo más élite»): sección FIJA con la frase grande que se enciende palabra a palabra con el scroll
+       (calco del tipo cinético de Mat Voyce, matvoyce.tv, Awwwards SOTD) y, al final del tramo, las 4 cosas que enseña. Solo opacidad y transform: 60 fps en móvil.
+       Ángulo (marca-personal-posicionamiento): enseña a dueños de negocio a crear agentes; empuja a Clipeya. -->
+  <section id="ensena" class="sec ensena" data-vista="sala:250:1">
+    <div class="caja ens-in">
+      <p class="ceja ens-ceja">Lo que enseño</p>
+      <h2 class="ens-frase" data-cinetica>Te enseño a crear <span class="rosa">agentes de IA</span> que trabajan para tu negocio mientras tú haces lo tuyo.</h2>
+      <ul class="ens-lista">
+        <li><span class="ens-n">01</span>Que tu WhatsApp conteste solo.</li>
+        <li><span class="ens-n">02</span>Tus clientes en un CRM, no en una libreta.</li>
+        <li><span class="ens-n">03</span>Una web que no parece hecha con IA.</li>
+        <li><span class="ens-n">04</span>Todas tus reseñas contestadas en un rato.</li>
+      </ul>
+      <p class="botones ens-cta">
+        <a class="btn btn-oro" href="https://www.instagram.com/gerardleon.ai/" target="_blank" rel="noopener">Sígueme en Instagram <span class="btn-f" aria-hidden="true">↗</span></a>
+        <a class="lnk lnk-suave" href="#regalos">Ver los regalos <span aria-hidden="true">↓</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- PRUEBA REAL · lo que ya funciona en su Instagram. Datos con fuente:
+       - DgQ50V0hmqH «tu whatsapp atendiendo solo, en 8 pasos»: 1.296 vistas medidas en su pestaña de Reels el 28-nov-2026 (memoria marca-copiar-lo-que-funciona);
+         34 me gusta y 11 comentarios según la página pública del reel el 7-dic-2026 (og:description).
+       - Los otros 3 reels: título y fecha de la página pública (7-dic). Sin cifras: no hay vistas medidas.
+       Portadas: og:image pública de cada reel. Sección fija: el número sube con el scroll y los reels entran de lado (calco del ritmo de Minh Pham, minhpham.design). -->
+  <section id="prueba" class="sec prueba" data-vista="sala:200:1">
+    <div class="caja pr-in">
+      <div class="pr-cifra">
+        <p class="ceja">Lo que ya funciona</p>
+        <p class="pr-num"><span class="pr-cuenta" data-hasta="1296">1.296</span></p>
+        <p class="pr-que">vistas en un reel que enseña a montar un agente de WhatsApp en 8 pasos.</p>
+        <p class="pr-fuente">34 me gusta y 11 comentarios pidiendo la guía. Vistas medidas el 28-nov-2026.</p>
+      </div>
+      <div class="pr-pista">
+        <ul class="pr-reels">
+          <li><a class="pr-reel pr-reel-top" href="https://www.instagram.com/reel/DgQ50V0hmqH/" target="_blank" rel="noopener"><img src="media/reels/DgQ50V0hmqH.webp" alt="Reel: tu WhatsApp atendiendo solo, en 8 pasos" width="360" height="640" loading="eager" fetchpriority="low" decoding="async"><span class="pr-t">Tu WhatsApp atendiendo solo, en 8 pasos</span><span class="pr-d">27 nov · 1.296 vistas</span></a></li>
+          <li><a class="pr-reel" href="https://www.instagram.com/reel/DgkxYCHwBPI/" target="_blank" rel="noopener"><img src="media/reels/DgkxYCHwBPI.webp" alt="Reel: así está montado por dentro un sistema con IA" width="360" height="640" loading="eager" fetchpriority="low" decoding="async"><span class="pr-t">Así está montado por dentro un sistema con IA</span><span class="pr-d">5 dic</span></a></li>
+          <li><a class="pr-reel" href="https://www.instagram.com/reel/Dgj54nuB2WL/" target="_blank" rel="noopener"><img src="media/reels/Dgj54nuB2WL.webp" alt="Reel: el plugin oficial que te dice qué te falta" width="360" height="640" loading="eager" fetchpriority="low" decoding="async"><span class="pr-t">El plugin oficial que te dice qué te falta</span><span class="pr-d">5 dic</span></a></li>
+          <li><a class="pr-reel" href="https://www.instagram.com/reel/DgP1d-vB9vi/" target="_blank" rel="noopener"><img src="media/reels/DgP1d-vB9vi.webp" alt="Reel: estás usando mal los PDF" width="360" height="640" loading="eager" fetchpriority="low" decoding="async"><span class="pr-t">Estás usando mal los PDF</span><span class="pr-d">27 nov</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGALOS · lo que regala en sus vídeos (14 publicados; aquí los 6 que más sirven a un negocio). En 3D: abanico de tarjetas (galeria.js, vista «regalos»).
+       Referentes: Allie K. Miller (curso gratis arriba del todo), Nate Herk (comunidad gratis), Revolutia (clase gratis). -->
+  <section id="regalos" class="sec regalos" data-vista="regalos">
+    <div class="caja rg-in">
+      <div class="velo rg-txt">
+        <p class="ceja b" data-ag="Índice">Gratis</p>
+        <h2 class="h-grande b" data-ag="Tipos">Cógelo.<br><span class="rosa">Es gratis.</span></h2>
+        <p class="lead-sec b" data-ag="Copy">Las guías y los prompts que regalo en mis vídeos. Sin registrarte: lo abres y lo usas.</p>
+        <ol class="rg-lista">
+          <li class="b" data-ag="Copy"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/whatsapp/" target="_blank" rel="noopener" data-rg="whatsapp"><img class="rg-mini" src="media/regalos/whatsapp.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">01</span><span class="rg-t"><strong>Tu WhatsApp <span class="rosa">atendiendo solo</span></strong><span>La guía de 12 páginas y el código del agente.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+          <li class="b" data-ag="Revisor"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/crm/" target="_blank" rel="noopener" data-rg="crm"><img class="rg-mini" src="media/regalos/crm.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">02</span><span class="rg-t"><strong>Tu CRM en <span class="rosa">30 minutos</span> con Claude Code</strong><span>La guía en PDF con los 8 pasos y los prompts exactos.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+          <li class="b" data-ag="Lector"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/web/" target="_blank" rel="noopener" data-rg="web"><img class="rg-mini" src="media/regalos/web.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">03</span><span class="rg-t"><strong>Tu web en <span class="rosa">30 minutos</span> con Claude Code</strong><span>La guía en PDF con los 8 pasos y los prompts exactos.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+          <li class="b" data-ag="Docs"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/responde/" target="_blank" rel="noopener" data-rg="responde"><img class="rg-mini" src="media/regalos/responde.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">04</span><span class="rg-t"><strong>Contesta tus reseñas <span class="rosa">en un rato</span></strong><span>El prompt y los pasos para responder todas tus reseñas.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+          <li class="b" data-ag="Pruebas"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/segura/" target="_blank" rel="noopener" data-rg="segura"><img class="rg-mini" src="media/regalos/segura.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">05</span><span class="rg-t"><strong>Protege tu app <span class="rosa">antes de lanzarla</span></strong><span>La revisión de seguridad, paso a paso y con prompts.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+          <li class="b" data-ag="Constructor"><a class="rg-item" href="https://arboogerard-design.github.io/regalos/landing/" target="_blank" rel="noopener" data-rg="landing"><img class="rg-mini" src="media/regalos/landing.webp" alt="" width="616" height="504" loading="lazy" decoding="async"><span class="rg-n">06</span><span class="rg-t"><strong>Una landing como la mía, <span class="rosa">en 6 pasos</span></strong><span>La capucha, el neón con glitch y el vídeo que avanza con el scroll, con sus prompts.</span></span><span class="rg-f" aria-hidden="true">↗</span></a></li>
+        </ol>
+        <p class="botones b" data-ag="Maqueta"><a class="lnk" href="https://arboogerard-design.github.io/regalos/" target="_blank" rel="noopener">Ver los 14 regalos <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- QUÉ MONTO · 4 familias de TARIFAS.json, sin precios, en lista (sin tarjetas) -->
   <section id="servicios" class="sec sala" data-vista="sala:300:1">
     <div class="caja serv-in">
@@ -89,12 +155,6 @@
           <a class="lnk lnk-suave" href="https://arboogerard-design.github.io/clipeya-web/" target="_blank" rel="noopener">Conoce Clipeya <span aria-hidden="true">↗</span></a>
         </p>
       </div>
-      <dl class="familias velo">
-        <div class="familia b" data-ag="Constructor"><dt>Conversaciones</dt><dd>WhatsApp con IA · Bot de WhatsApp · ManyChat en Instagram · Emails automáticos</dd></div>
-        <div class="familia b" data-ag="Maqueta"><dt>Webs y tiendas</dt><dd>Web élite · Tienda Shopify · Landing de venta · Embudo de venta</dd></div>
-        <div class="familia b" data-ag="Pruebas"><dt>CRM y agentes</dt><dd>CRM y panel · Agente de IA a medida</dd></div>
-        <div class="familia b" data-ag="Motion"><dt>Contenido y anuncios</dt><dd>Fotos de producto · Vídeos · Redes y reels · Anuncios de Meta</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -163,6 +223,7 @@
   <section id="cobari" class="sec obra" data-vista="obra:v_cobari:0">
     <div class="caja obra-in">
       <div class="obra-txt velo">
+        <p class="ceja caso-n b" data-ag="Índice">Caso real · 1 de 3</p>
         <h2 class="h-obra b" data-ag="Tipos">Cobari</h2>
         <p class="meta b" data-ag="Índice">Web para un electricista · Grabación real, datos de ejemplo</p>
         <p class="obra-p b" data-ag="Constructor">Recorres la casa cuarto a cuarto y pides presupuesto por WhatsApp.</p>
@@ -181,6 +242,7 @@
   <section id="panel" class="sec obra" data-vista="obra:v_crm:0">
     <div class="caja obra-in">
       <div class="obra-txt velo">
+        <p class="ceja caso-n b" data-ag="Índice">Caso real · 2 de 3</p>
         <h2 class="h-obra b" data-ag="Tipos">Panel de clientes</h2>
         <p class="meta b" data-ag="Índice">Clipeya AI Lab · Grabación real, datos difuminados</p>
         <p class="obra-p b" data-ag="Lector">Cada negocio con sus fallos medidos y lo que toca hacer hoy.</p>
@@ -199,6 +261,7 @@
   <section id="nolessia" class="sec obra" data-vista="obra:v_nolessia:0">
     <div class="caja obra-in">
       <div class="obra-txt velo">
+        <p class="ceja caso-n b" data-ag="Índice">Caso real · 3 de 3</p>
         <h2 class="h-obra b" data-ag="Tipos">Nolessia</h2>
         <p class="meta b" data-ag="Índice">Mi tienda · Grabación real</p>
         <p class="obra-p b" data-ag="Docs">Cuidado de la piel. Pensada para comprar desde el móvil.</p>
@@ -214,20 +277,51 @@
     </div>
   </section>
 
+
+  <!-- EL PASO A CLIPEYA · datos de clipeya.com (7-dic): «Somos Gerard y Andy. Clipeya AI Lab es nuestro estudio», «Webs, tiendas, CRM, chat y
+       automatizaciones para negocios», «Lo que entregamos es tuyo y tus cuentas siguen a tu nombre», «3 capturas… Gratis». Referente: Morningside (servicio tras el método). -->
+  <section id="clipeya" class="sec sala" data-vista="sala:140:0">
+    <!-- V11: cinta de tipo gigante con lo que se hace en Clipeya, que corre con el scroll (calco del tipo cinético de Mat Voyce) -->
+    <div class="cl-cinta" aria-hidden="true"><div class="cl-cinta-in"><span>Conversaciones · Webs y tiendas · CRM y agentes · Contenido y anuncios ·&nbsp;</span><span>Conversaciones · Webs y tiendas · CRM y agentes · Contenido y anuncios ·&nbsp;</span></div></div>
+    <div class="caja serv-in">
+      <div class="velo serv-cab">
+        <p class="ceja b" data-ag="Índice">¿Prefieres que te lo hagamos?</p>
+        <h2 class="h-grande b" data-ag="Tipos">Para eso está<br><span class="rosa">Clipeya AI Lab.</span></h2>
+        <p class="lead-sec b" data-ag="Copy">Somos Gerard y Andy. Es nuestro estudio: montamos webs, tiendas, CRM, chat y automatizaciones para negocios.</p>
+        <ul class="cl-garantias b" data-ag="Revisor">
+          <li>Lo que entregamos es tuyo y tus cuentas siguen a tu nombre.</li>
+          <li>Nos mandas tu enlace y te devolvemos 3 capturas de lo que ve tu cliente en el móvil. Gratis.</li>
+        </ul>
+        <p class="botones b" data-ag="Maqueta">
+          <a class="btn btn-oro" href="https://clipeya.com/" target="_blank" rel="noopener">Mándanos tu enlace <span class="btn-f" aria-hidden="true">↗</span></a>
+          <a class="lnk lnk-suave" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener">O escríbeme AGENTE <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+      <dl class="familias velo">
+        <div class="familia b" data-ag="Constructor"><dt>Conversaciones</dt><dd>WhatsApp con IA · Bot de WhatsApp · ManyChat en Instagram · Emails automáticos</dd></div>
+        <div class="familia b" data-ag="Maqueta"><dt>Webs y tiendas</dt><dd>Web élite · Tienda Shopify · Landing de venta · Embudo de venta</dd></div>
+        <div class="familia b" data-ag="Pruebas"><dt>CRM y agentes</dt><dd>CRM y panel · Agente de IA a medida</dd></div>
+        <div class="familia b" data-ag="Motion"><dt>Contenido y anuncios</dt><dd>Fotos de producto · Vídeos · Redes y reels · Anuncios de Meta</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- CÓMO EMPEZAMOS · el túnel: la cámara sale del anillo por el hueco y lo recorre con el scroll -->
   <section id="como" class="sec tunel" data-vista="tunel">
     <div class="tunel-fijo">
       <div class="caja">
         <div class="velo tunel-txt">
-          <h2 class="h-tunel b" data-ag="Tipos">Cómo empezamos</h2>
+          <h2 class="h-tunel b" data-ag="Tipos">Así trabajamos</h2>
           <ol class="pasos">
             <li class="paso b" data-ag="Copy"><span class="paso-n">1</span><span class="paso-t">Me escribes <em>AGENTE</em>.</span></li>
-            <li class="paso b" data-ag="Revisor"><span class="paso-n">2</span><span class="paso-t">Vemos tu caso.</span></li>
-            <li class="paso b" data-ag="Constructor"><span class="paso-n">3</span><span class="paso-t">Lo monto y te lo dejo funcionando.</span></li>
+            <li class="paso b" data-ag="Revisor"><span class="paso-n">2</span><span class="paso-t">Vemos tu caso, <em>con tu negocio delante</em>.</span></li>
+            <li class="paso b" data-ag="Constructor"><span class="paso-n">3</span><span class="paso-t">Pagas el inicio y <em>lo montamos</em>.</span></li>
+            <li class="paso b" data-ag="Pruebas"><span class="paso-n">4</span><span class="paso-t">Cada mes, <em>lo cuidamos</em>.</span></li>
           </ol>
+          <p class="tunel-nota b" data-ag="Docs">No prometemos cifras de ventas: te entregamos lo acordado y lo vigilamos cada mes.</p>
         <p class="botones b" data-ag="Maqueta">
           <a class="btn btn-oro" href="https://wa.me/34623581270?text=AGENTE" target="_blank" rel="noopener">Escríbeme AGENTE <span class="btn-f" aria-hidden="true">↗</span></a>
-          <a class="lnk lnk-suave" href="https://arboogerard-design.github.io/clipeya-web/" target="_blank" rel="noopener">Conoce Clipeya <span aria-hidden="true">↗</span></a>
+          <a class="lnk lnk-suave" href="https://clipeya.com/" target="_blank" rel="noopener">Conoce Clipeya <span aria-hidden="true">↗</span></a>
         </p>
         </div>
       </div>
@@ -270,7 +364,7 @@
           <figcaption class="flota-ej">Ejemplo</figcaption>
         </figure>
       </div>
-      <footer class="pie"><span>Gerard León · Cofundador de Clipeya AI Lab</span><span>Página montada por 12 agentes</span></footer>
+      <footer class="pie"><span>Gerard León · Cofundador de Clipeya AI Lab</span><a class="lnk lnk-suave" href="https://www.instagram.com/gerardleon.ai/" target="_blank" rel="noopener">@gerardleon.ai</a></footer>
     </div>
   </section>
 </main>
@@ -289,7 +383,7 @@
 </div>
 
 <script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=33"></script>
 <script type="module" src="demo.js?v=23"></script>
 </body>
 </html>

@@ -195,6 +195,30 @@ async function arrancar(renderer) {
   const aroLuz = new THREE.Mesh(new THREE.TorusGeometry(RT * 0.72, 0.07, 10, 128), new THREE.MeshBasicMaterial({ color: new THREE.Color(C.oro), transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending }));
   aroLuz.position.z = L - 0.21; tubo.add(aroLuz);
 
+  // ---------- V10 (7-dic) · regalos: abanico de 6 portadas flotando dentro del anillo (solo PC; en el móvil van en la lista) ----------
+  // Las portadas son las de sus regalos publicados (PUBLICADO_GITHUB/regalos/og, recortadas sin la foto). Al pasar el ratón por un regalo
+  // de la lista, su portada se adelanta y las demás se apagan. Movimiento con medida: flotan ±3 cm y giran un poco hacia el puntero.
+  const REG = ['whatsapp', 'crm', 'web', 'responde', 'segura', 'landing'];
+  const RG_P = new V3(0, 3.25, 2.4), RG_D = 3.6, RG_W = 0.82, RG_H = RG_W * 504 / 616;
+  const abanico = new THREE.Group(); escena.add(abanico);
+  const cartas = REG.map((k, i) => {
+    const t = derecha(cargador.load(`media/regalos/${k}.webp`));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(RG_W, RG_H), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    const col = i % 3, fila = Math.floor(i / 3), a = (col - 1) * 0.255;
+    m.position.set(RG_P.x + Math.sin(a) * RG_D, RG_P.y + (fila ? -0.4 : 0.4), RG_P.z - Math.cos(a) * RG_D);
+    m.lookAt(RG_P.x, m.position.y, RG_P.z);
+    m.userData = { y0: m.position.y, rot0: m.rotation.y, fase: i * 1.3, s: 1, luz: 1 };
+    abanico.add(m); return m;
+  });
+  abanico.visible = false;
+  let rgFoco = -1;
+  document.querySelectorAll('.rg-item').forEach((a) => {
+    const i = REG.indexOf(a.dataset.rg);
+    const on = () => { rgFoco = i; }, off = () => { if (rgFoco === i) rgFoco = -1; };
+    a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
+    a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
+  });
+
   // ---------- cámara guiada por el scroll ----------
   const secciones = [...document.querySelectorAll('[data-vista]')];
   let claves = [];
@@ -205,6 +229,13 @@ async function arrancar(renderer) {
     if (clave === 'arriba') {
       if (movil) return { pos: new V3(0, 15.5, 12.5), tgt: new V3(0, -2.6, 0), orbita: 1 };
       return { pos: new V3(0, 12.5, 10.5), tgt: new V3(0, 1.2, 0), orbita: 1 };
+    }
+    if (clave === 'regalos') {
+      // de frente al abanico; en el PC el abanico queda a la derecha (el texto va a la izquierda); en el móvil no se ve
+      const centro = new V3(RG_P.x, RG_P.y, RG_P.z - RG_D);
+      if (movil) return { pos: RG_P.clone().setY(RG_P.y + 0.1), tgt: centro.clone().setY(RG_P.y - 0.6), orbita: 0, regalos: 0 };
+      const ancho = 2 * RG_D * tanV * asp;
+      return { pos: RG_P.clone().setY(RG_P.y + 0.05), tgt: centro.clone().setX(centro.x - ancho * 0.22), orbita: 0, regalos: 1 };
     }
     if (clave === 'tunel0') return { pos: P(-R + 1.2, 0.05), tgt: P(0), orbita: 0, tunel: 1 };
     if (clave === 'tunel1') return { pos: P(L - 10), tgt: P(L), orbita: 0, tunel: 1 };
@@ -257,7 +288,7 @@ async function arrancar(renderer) {
 
   const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const pinza = (x) => Math.min(1, Math.max(0, x));
-  const objetivo = { pos: new V3(), tgt: new V3(), orbita: 1, foco: null, fila: 0, centro: null, tunel: 0 };
+  const objetivo = { pos: new V3(), tgt: new V3(), orbita: 1, foco: null, fila: 0, centro: null, tunel: 0, regalos: 0 };
 
   function calcularObjetivo() {
     const y = scrollY;
@@ -271,6 +302,7 @@ async function arrancar(renderer) {
     objetivo.tgt.lerpVectors(A.tgt, B.tgt, e);
     objetivo.orbita = A.orbita + (B.orbita - A.orbita) * e;
     objetivo.tunel = (A.tunel || 0) + ((B.tunel || 0) - (A.tunel || 0)) * e;
+    objetivo.regalos = (A.regalos || 0) + ((B.regalos || 0) - (A.regalos || 0)) * e;
     const deB = e >= 0.5;
     objetivo.foco = deB ? B.foco : A.foco;
     objetivo.fila = (deB ? B.fila : A.fila) || 0;
@@ -356,6 +388,20 @@ async function arrancar(renderer) {
         if (quiero && v.paused) { v.preload = 'auto'; v.play().catch(() => {}); }
         else if (!quiero && !v.paused) v.pause();
       }
+    }
+    // regalos: aparecen solo cerca de su sección; flotan y miran un poco al puntero; la del regalo señalado se adelanta
+    const fR = objetivo.regalos || 0;
+    abanico.visible = fR > 0.01;
+    if (abanico.visible) {
+      const tt = reloj.elapsedTime;
+      cartas.forEach((m, i) => {
+        const u = m.userData, foco = rgFoco === i, hay = rgFoco >= 0;
+        u.s += ((foco ? 1.12 : 1) - u.s) * suaviza; u.luz += ((hay && !foco ? 0.45 : 1) - u.luz) * suaviza;
+        m.scale.setScalar(u.s);
+        m.position.y = u.y0 + Math.sin(tt * 0.7 + u.fase) * 0.03;
+        m.rotation.y = u.rot0 + puntero.x * 0.08; m.rotation.x = puntero.y * 0.05;
+        m.material.opacity = fR * 0.97; m.material.color.setScalar(u.luz);
+      });
     }
     polvo.rotation.y += dt * 0.01;
     renderer.render(escena, camara);
