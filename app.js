@@ -349,36 +349,65 @@ setInterval(() => {
     const lim = (v, a, b) => Math.min(b, Math.max(a, v));
     const set = (k, v) => hf.style.setProperty(k, v);
     const estado = { g: 0, f: 0, modo: 'd' };
-    let ultimoT = -1;
+
+    // Revisor 6-dic: «parpadeo al arrastrar» (mientras el vídeo busca, readyState baja y entraba el fundido de fotos).
+    // Ahora el vídeo NO se ve: cada fotograma ya decodificado se pinta en un lienzo (canvas) y el lienzo conserva
+    // siempre el último. El vídeo solo se usa para decodificar; nunca se vuelve atrás al fundido de fotos.
+    const cuadro = {};
+    for (const m of ['d', 'm']) {
+      const v = vid[m]; if (!v) continue;
+      const c = document.createElement('canvas'); c.className = 'hf-c'; c.setAttribute('aria-hidden', 'true');
+      v.after(c);
+      cuadro[m] = { v, c, x: c.getContext('2d'), pintado: false, buscando: false, pide: -1, hecho: -1 };
+    }
+    const dibuja = (q) => {
+      const { v, c, x } = q;
+      if (!v.videoWidth) return;
+      if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
+      try { x.drawImage(v, 0, 0, c.width, c.height); q.pintado = true; } catch (e) {}
+    };
+    // una búsqueda cada vez: al terminar (seeked) se pinta y, si el scroll ya pide otro fotograma, se va a por él
+    const busca = (q) => {
+      if (q.buscando || q.pide === q.hecho || !q.v.duration) return;
+      q.buscando = true; q.hecho = q.pide;
+      try { q.v.currentTime = q.pide; } catch (e) { q.buscando = false; }
+    };
+    for (const q of Object.values(cuadro)) {
+      q.v.addEventListener('seeked', () => {
+        q.buscando = false;
+        dibuja(q); busca(q);
+      });
+      q.v.addEventListener('loadeddata', () => { dibuja(q); q.hecho = -1; pinta(); }, { once: true });
+    }
 
     // el vídeo entero en memoria (blob): así cada salto de fotograma es inmediato (todos sus fotogramas son clave)
     const cargaV = (m) => {
       const v = vid[m];
       if (!v || v.dataset.pide) return;
       v.dataset.pide = '1';
-      v.addEventListener('loadeddata', () => { ultimoT = -1; pinta(); }, { once: true });
       fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.preload = 'auto'; v.load(); })
         .catch(() => { v.src = v.dataset.src; v.preload = 'auto'; });
     };
 
     const pinta = () => {
       const { g, f } = estado;
-      const v = vid[estado.modo];
-      const listo = v && v.readyState >= 2 && v.duration;
+      const q = cuadro[estado.modo];
       // 1 · neón: parpadeo con glitch mientras se apaga (solo mientras el scroll está en ese tramo)
       const enGlitch = g > 0.001 && g < 0.999;
       H.classList.toggle('hf-glitch', enGlitch);
       set('--hf-m', (enGlitch ? (Math.random() < 0.35 ? 0.12 : 1 - g) : 1 - g).toFixed(3));
       set('--hf-gx', enGlitch ? ((Math.random() - 0.5) * 16).toFixed(1) + 'px' : '0px');
       set('--hf-h', enGlitch ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
-      if (listo) {
-        // 2 · el gesto: el vídeo entra bajo el glitch y avanza con el scroll, fotograma a fotograma (24 fps)
+      if (q && q.v.duration) {
+        // 2 · el gesto: fotograma a fotograma (24 fps) con el scroll
+        q.pide = Math.round(f * (q.v.duration - 0.05) * 24) / 24;
+        busca(q);
+      }
+      if (q && q.pintado) {
         set('--hf-v', lim(g * 1.6 - 0.45, 0, 1).toFixed(3));
         set('--hf-b', '0');
-        const t = Math.round(f * (v.duration - 0.05) * 24) / 24;
-        if (t !== ultimoT) { ultimoT = t; try { v.currentTime = t; } catch (e) {} }
       } else {
-        // sin vídeo todavía: fundido de la foto con capucha a la foto con cara
+        // el vídeo aún no ha llegado (solo antes de la primera imagen): fundido de la foto con capucha a la foto con cara
         set('--hf-v', '0');
         set('--hf-b', lim(f * 1.4, 0, 1).toFixed(3));
       }
@@ -393,7 +422,7 @@ setInterval(() => {
     };
 
     const montaje = (m, largo) => {
-      estado.modo = m; ultimoT = -1;
+      estado.modo = m;
       const el = lienzo[m];
       const tl = G.timeline({
         defaults: { ease: 'none' },
@@ -401,23 +430,33 @@ setInterval(() => {
           trigger: ini, start: 'top top', end: () => '+=' + Math.round(ini.offsetHeight * largo),
           pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
           onRefresh: pinta,
-          onLeave: () => H.classList.remove('hf-glitch'), onLeaveBack: () => H.classList.remove('hf-glitch')
+          // hf-entrada: aún no ha acabado la entrada · hf-destapa: la capucha ya se está quitando (fuera punteros con nombre en el móvil)
+          onUpdate: (st) => { H.classList.toggle('hf-entrada', st.progress < 0.999); H.classList.toggle('hf-destapa', st.progress > 0.03 && st.progress < 0.999); },
+          onLeave: () => H.classList.remove('hf-glitch', 'hf-entrada', 'hf-destapa'), onLeaveBack: () => { H.classList.remove('hf-glitch', 'hf-destapa'); H.classList.add('hf-entrada'); }
         }
       });
+      H.classList.add('hf-entrada');
       G.set(el, { transformOrigin: encuadre(m).origen });
       // bordes del lienzo: al acercarse, los fundidos pasan a ser suaves en los cuatro lados y detrás queda negro
       const fin = m === 'd'
-        ? { '--hvy': '0%', '--hf-fondo': 1, '--hf-ml1': '0%', '--hf-ml2': '14%', '--hf-mr': '14%', '--hf-mt': '10%', '--hf-mb1': '80%' }
-        : { '--hvy': '0%', '--hvs': 1, '--hf-fondo': 1, '--hf-mt': '10%', '--hf-mb1': '82%', '--hf-mb2': '100%' };
+        ? { '--hvy': '0%', '--hf-ml1': '0%', '--hf-ml2': '14%', '--hf-mr': '14%', '--hf-mt': '10%', '--hf-mb1': '80%' }
+        : { '--hvy': '0%', '--hvs': 1, '--hf-mt': '10%', '--hf-mb1': '82%', '--hf-mb2': '100%' };
       tl.to(estado, { g: 1, duration: 0.14, onUpdate: pinta }, 0)
         .to(estado, { f: 1, duration: 0.72, onUpdate: pinta }, 0.14)
         .to(txt, { autoAlpha: 0, y: m === 'd' ? -40 : -28, duration: 0.22, ease: 'power1.in' }, 0.06)
         .to(el, { x: () => encuadre(m).x, y: () => encuadre(m).y, scale: () => encuadre(m).s, duration: 0.74, ease: 'power2.inOut' }, 0.18)
         .to(hf, { ...fin, duration: 0.74, ease: 'power2.inOut' }, 0.18)
+        // Revisor 6-dic: detrás de la cara no se ve nada de la sección siguiente (3D, miniaturas, arco): fondo negro pronto
+        .to(hf, { '--hf-fondo': 1, duration: 0.2, ease: 'power1.out' }, 0.04)
         .to({}, { duration: 0.08 }, 0.92); // la cara se queda quieta un momento antes de soltar la página
       // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
       if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
-      return () => { H.classList.remove('hf-glitch'); estado.g = 0; estado.f = 0; };
+      // Revisor 6-dic: «el corte de la cara a la sección siguiente es seco». Al soltar la página, la escena se queda un poco
+      // atrás (sube a unos 3/4 de la velocidad) y se funde mientras entra la sección siguiente (como la salida de la escena de Apple AirPods).
+      const sig = ini.parentElement.classList.contains('pin-spacer') ? ini.parentElement.nextElementSibling : ini.nextElementSibling;
+      if (sig) G.fromTo(hf, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: () => Math.round(hf.clientHeight * 0.18), ease: 'none', immediateRender: false,
+        scrollTrigger: { trigger: sig, start: 'top bottom', end: 'top 30%', scrub: true, invalidateOnRefresh: true } });
+      return () => { H.classList.remove('hf-glitch', 'hf-entrada', 'hf-destapa'); estado.g = 0; estado.f = 0; };
     };
 
     const mm = G.matchMedia();
