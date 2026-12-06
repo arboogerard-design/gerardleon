@@ -25,3 +25,11 @@ Solo 2 de los 10 son de 2026 confirmados; el resto es el patrón canónico de 20
 5. Del helper oficial (3): un solo timeline con scrub 0,6 y pin en la sección; nada de vídeo que se reproduce solo.
 
 Fuentes: https://www.awwwards.com/more-nutrition-you-deserve-more.html · https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub · https://21st.dev/@jean.duthil13/components/hero-scrub · https://kombai.com/gallery/inspirations/hero_scrub_glen/ · https://tympanus.net/codrops/2026/11/04/brandon-yasin-portfolio/ · https://www.awwwards.com/inspiration/home-victor-furuya-26 · https://codepen.io/luis-lessrain/pen/zxGjErP · https://tympanus.net/codrops/hub/author/gridmorphic · https://tympanus.net/codrops/?p=106424
+
+## Capturas de los referentes (vuelta 5)
+Están en `C:\Users\PC\COORDINACION\WEB_GERARDLEON_HERO_06DIC\referentes_capturas\`, con la hoja en `HOJA_REFERENTES.jpg`. Son imágenes de terceros: NO van al repo público. El coordinador se las pasa al P2.
+- Apple AirPods Pro (1): 5 fotogramas reales de su secuencia fijada (1, 37, 74, 110 y 147 de 147), bajados de su CDN público. Es la tira que se compara con nuestra tira de la capucha (0, 25, 50, 75 y 90 %).
+- More Nutrition (2), Kombai Glen (5), Brandon Yasin (6) y Codrops Sticky Grid (10): la imagen pública de su página (og:image), es decir, el primer plano del hero.
+- 21st.dev Hero scrub (4): su og:image es una tarjeta genérica, sin la pieza. No sirve para comparar.
+- Sin captura: Victor Furuya (7), CodePen (8) y Codrops gridmorphic (9); sus páginas no publican imagen. GSAP helper (3) es la misma secuencia de Apple.
+Límite: son imágenes fijas. El efecto de scroll de cada referente solo se ve en su web, con un navegador.

@@ -11,9 +11,9 @@ const movil = matchMedia('(max-width: 820px)').matches;
 const AG = [
   // 12 tonos de la familia burdeos, rosa y oro (sin azules); todos con texto crema a contraste ≥ 4,5:1
   ['Dirección', '#B42F60'], ['Constructor', '#8E2A4F'], ['Maqueta', '#7E5C1C'], ['Copy', '#A23C62'], ['Paleta', '#6E2D45'], ['Tipos', '#8A5A2B'],
-  ['Revisor', '#A8303F'], ['Motion', '#7B3A5E'], ['Docs', '#86552A'], ['Índice', '#5C1530'], ['QA', '#A83A62'], ['Lector', '#80502A']];
+  ['Revisor', '#A8303F'], ['Motion', '#7B3A5E'], ['Docs', '#86552A'], ['Índice', '#5C1530'], ['Pruebas', '#A83A62'], ['Lector', '#80502A']];
 const ACC = { 'Dirección': 'trazando', Constructor: 'colocando', Maqueta: 'maquetando', Copy: 'escribiendo', Paleta: 'pintando', Tipos: 'componiendo',
-  Revisor: 'revisando', Motion: 'animando', Docs: 'escribiendo', 'Índice': 'colocando', QA: 'comprobando', Lector: 'leyendo' };
+  Revisor: 'revisando', Motion: 'animando', Docs: 'escribiendo', 'Índice': 'colocando', Pruebas: 'comprobando', Lector: 'leyendo' };
 const curva = t => 1 - Math.pow(1 - t, 3);
 let vel = 1, parado = false;
 
@@ -446,26 +446,39 @@ setInterval(() => {
         .to(hf, { ...fin, duration: 0.74, ease: 'power2.inOut' }, 0.18)
         // Revisor 6-dic: detrás de la cara no se ve nada de la sección siguiente (3D, miniaturas, arco): fondo negro pronto
         .to(hf, { '--hf-fondo': 1, duration: 0.2, ease: 'power1.out' }, 0.04)
-        .to({}, { duration: 0.08 }, 0.92) // la cara se queda quieta un momento
-        // Revisor 6-dic (vuelta 2): la salida se hace DENTRO del tramo fijo. La escena entera se funde (y se aleja un 3 %)
-        // antes de soltar la página: cuando la sección siguiente sube, ya no queda nada del inicio que se mezcle con ella.
-        .to(hf, { autoAlpha: 0, duration: 0.14, ease: 'power1.inOut' }, 1)
-        .to(el, { scale: () => encuadre(m).s * 0.97, duration: 0.14, ease: 'power1.inOut' }, 1);
-      // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
-      if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
-      // Revisor 6-dic (vuelta 4): sin hueco vacío entre el inicio y «Te escriben». La sección siguiente se monta encima del final
-      // del tramo fijo (margin-top: -100svh, clase .tras-inicio), invisible; cuando la escena ya se ha fundido y la página se suelta,
-      // entra con un fundido en los primeros 18 % de pantalla de scroll. Solo entonces vuelven los punteros y la barra (hf-entrada fuera).
+        .to({}, { duration: 0.06 }, 0.92); // la cara se queda quieta un momento
+      // Revisor 6-dic (vueltas 4 y 5): sin hueco y sin un instante de solo fondo entre la cara y «Te escriben».
+      // La sección siguiente se coloca debajo del final del tramo fijo (margin-top: -100svh, clase .tras-inicio): sube con el scroll
+      // mientras la cara sigue fija, y los dos fundidos van ENCADENADOS dentro del tramo: «Te escriben» entra (0,94-1,14)
+      // mientras la cara se va (0,98-1,18). Al soltarse la página, «Te escriben» ya está entero y con su titular bajo la cabecera.
       const sig = ini.parentElement.classList.contains('pin-spacer') ? ini.parentElement.nextElementSibling : ini.nextElementSibling;
-      const finPin = () => tl.scrollTrigger.end;
       if (sig) {
         sig.classList.add('tras-inicio');
-        G.fromTo(sig, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', immediateRender: true,
-          scrollTrigger: { trigger: document.body, start: finPin, end: () => finPin() + Math.round(innerHeight * 0.18), scrub: true, invalidateOnRefresh: true,
-            onLeave: () => H.classList.remove('hf-entrada'), onEnterBack: () => H.classList.add('hf-entrada'),
-            onRefresh: (st) => H.classList.toggle('hf-entrada', st.progress < 1) } });
+        tl.fromTo(sig, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power1.inOut' }, 0.94);
       }
-      return () => { H.classList.remove('hf-glitch', 'hf-entrada'); if (sig) sig.classList.remove('tras-inicio'); estado.g = 0; estado.f = 0; };
+      tl.to(hf, { autoAlpha: 0, duration: 0.2, ease: 'power1.inOut' }, 0.98)
+        .to(el, { scale: () => encuadre(m).s * 0.97, duration: 0.2, ease: 'power1.inOut' }, 0.98);
+      // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
+      if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
+      // Punteros, etiquetas y barra (vuelta 5): ocultos mientras dura el tramo fijo y mientras el titular de «Te escriben»
+      // esté cortado por la cabecera. Vuelven (con su fundido de CSS) solo con la página ya suelta y el titular entero debajo
+      // de la cabecera, o cuando el titular ya ha salido por arriba.
+      const h2 = sig && sig.querySelector('h2'), cab = document.querySelector('.cab');
+      let pendPunt = false;
+      const punteros = () => {
+        pendPunt = false;
+        const st = tl.scrollTrigger; if (!st) return;
+        let ocultar = scrollY < st.end - 1;
+        if (!ocultar && h2) {
+          const r = h2.getBoundingClientRect(), techo = cab ? cab.getBoundingClientRect().bottom : 0;
+          ocultar = r.top < techo + 8 && r.bottom > 0;
+        }
+        H.classList.toggle('hf-entrada', ocultar);
+      };
+      const alScroll = () => { if (!pendPunt) { pendPunt = true; requestAnimationFrame(punteros); } };
+      addEventListener('scroll', alScroll, { passive: true });
+      ST.addEventListener('refresh', punteros);
+      return () => { removeEventListener('scroll', alScroll); ST.removeEventListener('refresh', punteros); H.classList.remove('hf-glitch', 'hf-entrada'); if (sig) sig.classList.remove('tras-inicio'); estado.g = 0; estado.f = 0; };
     };
 
     const mm = G.matchMedia();
@@ -480,7 +493,7 @@ setInterval(() => {
         H.classList.add('hf-entrada');
         return () => H.classList.remove('hf-cara', 'hf-entrada');
       }
-      return montaje(m, pc ? 1.85 : 1.65); // +14 % de recorrido para el fundido de salida
+      return montaje(m, pc ? 1.92 : 1.71); // +18 % de recorrido para los fundidos encadenados de salida
     });
 
     // tras la carga (fuentes, 3D) se recalculan posiciones una vez
