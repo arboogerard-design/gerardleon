@@ -10,9 +10,9 @@ const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const movil = matchMedia('(max-width: 820px)').matches;
 const AG = [
   // 12 tonos de la familia burdeos, rosa y oro (sin azules); todos con texto crema a contraste ≥ 4,5:1
-  ['Claude', '#B42F60'], ['Constructor', '#8E2A4F'], ['Maqueta', '#7E5C1C'], ['Copy', '#A23C62'], ['Paleta', '#6E2D45'], ['Tipos', '#8A5A2B'],
+  ['Dirección', '#B42F60'], ['Constructor', '#8E2A4F'], ['Maqueta', '#7E5C1C'], ['Copy', '#A23C62'], ['Paleta', '#6E2D45'], ['Tipos', '#8A5A2B'],
   ['Revisor', '#A8303F'], ['Motion', '#7B3A5E'], ['Docs', '#86552A'], ['Índice', '#5C1530'], ['QA', '#A83A62'], ['Lector', '#80502A']];
-const ACC = { Claude: 'trazando', Constructor: 'colocando', Maqueta: 'maquetando', Copy: 'escribiendo', Paleta: 'pintando', Tipos: 'componiendo',
+const ACC = { 'Dirección': 'trazando', Constructor: 'colocando', Maqueta: 'maquetando', Copy: 'escribiendo', Paleta: 'pintando', Tipos: 'componiendo',
   Revisor: 'revisando', Motion: 'animando', Docs: 'escribiendo', 'Índice': 'colocando', QA: 'comprobando', Lector: 'leyendo' };
 const curva = t => 1 - Math.pow(1 - t, 3);
 let vel = 1, parado = false;
@@ -448,14 +448,13 @@ setInterval(() => {
         .to(hf, { ...fin, duration: 0.74, ease: 'power2.inOut' }, 0.18)
         // Revisor 6-dic: detrás de la cara no se ve nada de la sección siguiente (3D, miniaturas, arco): fondo negro pronto
         .to(hf, { '--hf-fondo': 1, duration: 0.2, ease: 'power1.out' }, 0.04)
-        .to({}, { duration: 0.08 }, 0.92); // la cara se queda quieta un momento antes de soltar la página
+        .to({}, { duration: 0.08 }, 0.92) // la cara se queda quieta un momento
+        // Revisor 6-dic (vuelta 2): la salida se hace DENTRO del tramo fijo. La escena entera se funde (y se aleja un 3 %)
+        // antes de soltar la página: cuando la sección siguiente sube, ya no queda nada del inicio que se mezcle con ella.
+        .to(hf, { autoAlpha: 0, duration: 0.14, ease: 'power1.inOut' }, 1)
+        .to(el, { scale: () => encuadre(m).s * 0.97, duration: 0.14, ease: 'power1.inOut' }, 1);
       // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
       if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
-      // Revisor 6-dic: «el corte de la cara a la sección siguiente es seco». Al soltar la página, la escena se queda un poco
-      // atrás (sube a unos 3/4 de la velocidad) y se funde mientras entra la sección siguiente (como la salida de la escena de Apple AirPods).
-      const sig = ini.parentElement.classList.contains('pin-spacer') ? ini.parentElement.nextElementSibling : ini.nextElementSibling;
-      if (sig) G.fromTo(hf, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: () => Math.round(hf.clientHeight * 0.18), ease: 'none', immediateRender: false,
-        scrollTrigger: { trigger: sig, start: 'top bottom', end: 'top 30%', scrub: true, invalidateOnRefresh: true } });
       return () => { H.classList.remove('hf-glitch', 'hf-entrada', 'hf-destapa'); estado.g = 0; estado.f = 0; };
     };
 
@@ -467,10 +466,11 @@ setInterval(() => {
         // fundido simple, sin fijar ni vídeo
         estado.modo = m; set('--hf-v', '0');
         ST.create({ trigger: ini, start: 'top top', end: 'bottom top',
-          onUpdate: (s) => H.classList.toggle('hf-cara', s.progress > 0.08) });
-        return () => H.classList.remove('hf-cara');
+          onUpdate: (s) => { H.classList.toggle('hf-cara', s.progress > 0.08); H.classList.toggle('hf-entrada', s.progress < 0.9); } });
+        H.classList.add('hf-entrada');
+        return () => H.classList.remove('hf-cara', 'hf-entrada');
       }
-      return montaje(m, pc ? 1.6 : 1.45);
+      return montaje(m, pc ? 1.85 : 1.65); // +14 % de recorrido para el fundido de salida
     });
 
     // tras la carga (fuentes, 3D) se recalculan posiciones una vez

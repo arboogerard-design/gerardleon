@@ -5,7 +5,7 @@ Salidas permitidas: WhatsApp «AGENTE» y la web de Clipeya. Ninguna otra. Sin r
 Fuentes entre corchetes (no salen en la página).
 
 ## Carga (igual que V3/V4, calco del reel DgSvGphgqiP)
-- 000 % · ARRANCANDO AGENTES 00/12 · 12 pastillas (Claude, Constructor, Maqueta, Copy, Paleta, Tipos, Revisor, Motion, Docs, Índice, QA, Lector)
+- 000 % · ARRANCANDO AGENTES 00/12 · 12 pastillas (Dirección, Constructor, Maqueta, Copy, Paleta, Tipos, Revisor, Motion, Docs, Índice, QA, Lector)
 
 ## Barra de abajo (igual)
 - 12 agentes en línea · Parar / Seguir · 1x / 2x · Tour · Volver a montar

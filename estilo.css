@@ -615,8 +615,6 @@ html.hf-glitch .hf-neon{transform:translateX(var(--hf-gx,0));filter:hue-rotate(v
   opacity:var(--hf-v,0);transform:translate(var(--hvx),var(--hvy)) scale(var(--hvs));transform-origin:50% 40%}
 /* Revisor 6-dic (2): en el móvil, detrás de Gerard solo negro desde el primer momento (nada del 3D ni de la sección siguiente) */
 @media (max-width:820px){.hero-foto{--hf-fondo:1}}
-/* Revisor 6-dic (4): en la entrada del móvil, ningún puntero con nombre encima de su cara; cuando se quita la capucha, ni punteros */
-@media (max-width:820px){
-  html.hf-entrada .cur-tag{display:none}
-  html.hf-destapa .cursores,html.hf-destapa .cajas-sel,html.hf-destapa .guia{opacity:0!important;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-}
+/* Revisor 6-dic (4) y vuelta 2: ni punteros, ni etiquetas, ni cajas de selección encima de la escena de Gerard,
+   en ningún momento del tramo fijo ni de su fundido, en PC y en móvil. Vuelven al soltar la página (su sección). */
+html.hf-entrada .cursores,html.hf-entrada .cajas-sel,html.hf-entrada .guia{opacity:0!important;visibility:hidden!important;transition:opacity .25s ease,visibility 0s .25s}
