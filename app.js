@@ -330,64 +330,114 @@ setInterval(() => {
   }
 }, 400);
 
-/* V7 · Inicio con capucha: al bajar, la máscara de neón se apaga con glitch y aparece la cara (foto B). */
+/* V9 (6-dic) · Inicio con capucha, FIJO mientras se baja (pin + scrub con GSAP ScrollTrigger).
+   Gerard 6-dic: «cuando baje se quite la capucha y luego haga el scroll. Tanto en PC como en móvil».
+   El primer tramo de scroll no mueve la página: mueve la escena. 0-14 %: el neón se apaga con glitch y entra el vídeo;
+   14-86 %: el gesto de quitarse la capucha va fotograma a fotograma con el dedo o la rueda; 18-92 %: la cámara se acerca
+   y deja la cara centrada y grande; 92-100 %: la cara se queda quieta. Solo entonces sigue la página. Al subir, al revés.
+   Movimiento reducido: sin fijar ni vídeo; al bajar, fundido simple de la capucha a la cara. */
 {
-  const hf = document.querySelector('.hero-foto');
-  if (hf) {
-    const ini = document.getElementById('inicio');
+  const ini = document.getElementById('inicio');
+  const hf = ini && ini.querySelector('.hero-foto');
+  const G = window.gsap, ST = window.ScrollTrigger;
+  if (hf && G && ST) {
+    G.registerPlugin(ST);
+    ST.config({ ignoreMobileResize: true });
+    const txt = ini.querySelector('.inicio-in');
+    const lienzo = { d: hf.querySelector('.hf-d'), m: hf.querySelector('.hf-m') };
+    const vid = { d: lienzo.d.querySelector('.hf-v'), m: lienzo.m.querySelector('.hf-v') };
     const lim = (v, a, b) => Math.min(b, Math.max(a, v));
-    const suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-    let pend = false;
-    const vD = hf.querySelector('.hf-d .hf-v'), vM = hf.querySelector('.hf-m .hf-v');
-    const cargaV = () => { const v = innerWidth <= 820 ? vM : vD; if (v && !v.dataset.pide) { v.dataset.pide = '1'; v.addEventListener('loadeddata', () => pinta(), { once: true }); fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); }).catch(() => { v.src = v.dataset.src; }); } };
-    let fuera = false, tGlitch = 0, tGesto = 0, tVuelta = 0;
-    const pinta = () => {
-      pend = false;
-      const movilHF = innerWidth <= 820;
-      // en el móvil la foto va arriba y el texto sube por encima: la cara se destapa en el primer tramo, mientras se ve
-      const p = lim(scrollY / Math.max(1, movilHF ? innerHeight * 0.4 : ini.offsetHeight * 0.7), 0, 1);
-      // 1-dic (Gerard: «el cambio es muy brusco, no parece real el movimiento»): el gesto ya no va atado al scroll.
-      // Al empezar a bajar, el neón se apaga con un glitch corto y el vídeo se reproduce SOLO, a velocidad de gesto real, hasta el final.
-      // Al volver arriba del todo, el vídeo se funde y vuelve la capucha con el neón.
-      const v = movilHF ? vM : vD;
-      const listo = v && v.readyState >= 2 && v.duration;
-      if (listo) {
-        if (p > 0.05 && !fuera) {
-          fuera = true; clearTimeout(tVuelta);
-          H.classList.add('hf-glitch'); let n = 0;
-          clearInterval(tGlitch); tGlitch = setInterval(() => {
-            n++;
-            hf.style.setProperty('--hf-m', (Math.random() < 0.4 ? 0.1 : Math.max(0, 1 - n / 7)).toFixed(2));
-            hf.style.setProperty('--hf-gx', ((Math.random() - .5) * 16).toFixed(1) + 'px');
-            hf.style.setProperty('--hf-h', (Math.random() * 40 - 20).toFixed(0) + 'deg');
-            if (n >= 7) { clearInterval(tGlitch); H.classList.remove('hf-glitch'); hf.style.setProperty('--hf-m', '0'); hf.style.setProperty('--hf-gx', '0px'); hf.style.setProperty('--hf-h', '0deg'); }
-          }, 60);
-          try { v.currentTime = 0; } catch (e) {}
-          hf.style.setProperty('--hf-v', '1');
-          tGesto = setTimeout(() => { v.playbackRate = 0.85; const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.currentTime = v.duration - 0.05; }); }, 380);
-        } else if (p < 0.015 && fuera) {
-          fuera = false; clearTimeout(tGesto); clearInterval(tGlitch); H.classList.remove('hf-glitch');
-          v.pause(); hf.style.setProperty('--hf-v', '0'); hf.style.setProperty('--hf-m', '1'); hf.style.setProperty('--hf-gx', '0px'); hf.style.setProperty('--hf-h', '0deg');
-          tVuelta = setTimeout(() => { try { v.currentTime = 0; } catch (e) {} }, 500);
-        }
-        hf.style.setProperty('--hf-b', '0');
-      } else {
-        // sin vídeo (aún cargando o no se puede): fundido de la foto con capucha a la foto con cara, como antes
-        const m = 1 - suave(0.03, 0.16, p), g = p > 0.02 && p < 0.2;
-        hf.style.setProperty('--hf-v', '0');
-        H.classList.toggle('hf-glitch', g);
-        hf.style.setProperty('--hf-m', g ? (Math.random() < 0.35 ? 0.15 : m).toFixed(2) : m.toFixed(2));
-        hf.style.setProperty('--hf-gx', g ? ((Math.random() - .5) * 18).toFixed(1) + 'px' : '0px');
-        hf.style.setProperty('--hf-h', g ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
-        hf.style.setProperty('--hf-b', suave(0.22, 0.62, p).toFixed(3));
-      }
-      hf.style.setProperty('--hf-s', (1 + p * 0.06).toFixed(4));
-      // la foto queda fija mientras se destapa la cara y luego se funde al entrar la siguiente sección
-      const q = scrollY / Math.max(1, ini.offsetHeight);
-      const o = movilHF ? 1 - suave(0.42, 0.8, scrollY / innerHeight) : 1 - suave(0.5, 0.85, q);
-      hf.style.opacity = o.toFixed(3); hf.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+    const set = (k, v) => hf.style.setProperty(k, v);
+    const estado = { g: 0, f: 0, modo: 'd' };
+    let ultimoT = -1;
+
+    // el vídeo entero en memoria (blob): así cada salto de fotograma es inmediato (todos sus fotogramas son clave)
+    const cargaV = (m) => {
+      const v = vid[m];
+      if (!v || v.dataset.pide) return;
+      v.dataset.pide = '1';
+      v.addEventListener('loadeddata', () => { ultimoT = -1; pinta(); }, { once: true });
+      fetch(v.dataset.src).then(r => r.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.preload = 'auto'; v.load(); })
+        .catch(() => { v.src = v.dataset.src; v.preload = 'auto'; });
     };
-    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
-    addEventListener('resize', () => { cargaV(); pinta(); }); cargaV(); pinta();
+
+    const pinta = () => {
+      const { g, f } = estado;
+      const v = vid[estado.modo];
+      const listo = v && v.readyState >= 2 && v.duration;
+      // 1 · neón: parpadeo con glitch mientras se apaga (solo mientras el scroll está en ese tramo)
+      const enGlitch = g > 0.001 && g < 0.999;
+      H.classList.toggle('hf-glitch', enGlitch);
+      set('--hf-m', (enGlitch ? (Math.random() < 0.35 ? 0.12 : 1 - g) : 1 - g).toFixed(3));
+      set('--hf-gx', enGlitch ? ((Math.random() - 0.5) * 16).toFixed(1) + 'px' : '0px');
+      set('--hf-h', enGlitch ? (Math.random() * 40 - 20).toFixed(0) + 'deg' : '0deg');
+      if (listo) {
+        // 2 · el gesto: el vídeo entra bajo el glitch y avanza con el scroll, fotograma a fotograma (24 fps)
+        set('--hf-v', lim(g * 1.6 - 0.45, 0, 1).toFixed(3));
+        set('--hf-b', '0');
+        const t = Math.round(f * (v.duration - 0.05) * 24) / 24;
+        if (t !== ultimoT) { ultimoT = t; try { v.currentTime = t; } catch (e) {} }
+      } else {
+        // sin vídeo todavía: fundido de la foto con capucha a la foto con cara
+        set('--hf-v', '0');
+        set('--hf-b', lim(f * 1.4, 0, 1).toFixed(3));
+      }
+    };
+
+    // encuadre final: la cabeza (centro aprox. del pelo a la barbilla, medido en el último fotograma) centrada y grande
+    const encuadre = (m) => {
+      const el = lienzo[m], W = el.offsetWidth, Hh = el.offsetHeight, vw = hf.clientWidth, vh = hf.clientHeight;
+      const cab = m === 'd' ? { x: 0.72, y: 0.27, s: 1.3, ty: 0.47 } : { x: 0.52, y: 0.27, s: 1.4, ty: 0.42 };
+      const x0 = el.offsetLeft + cab.x * W, y0 = el.offsetTop + cab.y * Hh;
+      return { x: vw * 0.5 - x0, y: vh * cab.ty - y0, s: cab.s, origen: `${cab.x * 100}% ${cab.y * 100}%` };
+    };
+
+    const montaje = (m, largo) => {
+      estado.modo = m; ultimoT = -1;
+      const el = lienzo[m];
+      const tl = G.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: ini, start: 'top top', end: () => '+=' + Math.round(ini.offsetHeight * largo),
+          pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+          onRefresh: pinta,
+          onLeave: () => H.classList.remove('hf-glitch'), onLeaveBack: () => H.classList.remove('hf-glitch')
+        }
+      });
+      G.set(el, { transformOrigin: encuadre(m).origen });
+      // bordes del lienzo: al acercarse, los fundidos pasan a ser suaves en los cuatro lados y detrás queda negro
+      const fin = m === 'd'
+        ? { '--hvy': '0%', '--hf-fondo': 1, '--hf-ml1': '0%', '--hf-ml2': '14%', '--hf-mr': '14%', '--hf-mt': '10%', '--hf-mb1': '80%' }
+        : { '--hvy': '0%', '--hvs': 1, '--hf-fondo': 1, '--hf-mt': '10%', '--hf-mb1': '82%', '--hf-mb2': '100%' };
+      tl.to(estado, { g: 1, duration: 0.14, onUpdate: pinta }, 0)
+        .to(estado, { f: 1, duration: 0.72, onUpdate: pinta }, 0.14)
+        .to(txt, { autoAlpha: 0, y: m === 'd' ? -40 : -28, duration: 0.22, ease: 'power1.in' }, 0.06)
+        .to(el, { x: () => encuadre(m).x, y: () => encuadre(m).y, scale: () => encuadre(m).s, duration: 0.74, ease: 'power2.inOut' }, 0.18)
+        .to(hf, { ...fin, duration: 0.74, ease: 'power2.inOut' }, 0.18)
+        .to({}, { duration: 0.08 }, 0.92); // la cara se queda quieta un momento antes de soltar la página
+      // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
+      if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
+      return () => { H.classList.remove('hf-glitch'); estado.g = 0; estado.f = 0; };
+    };
+
+    const mm = G.matchMedia();
+    mm.add({ pc: '(min-width: 821px)', movil: '(max-width: 820px)', reducido: '(prefers-reduced-motion: reduce)' }, (c) => {
+      const { pc, reducido: red } = c.conditions;
+      const m = pc ? 'd' : 'm';
+      if (red) {
+        // fundido simple, sin fijar ni vídeo
+        estado.modo = m; set('--hf-v', '0');
+        ST.create({ trigger: ini, start: 'top top', end: 'bottom top',
+          onUpdate: (s) => H.classList.toggle('hf-cara', s.progress > 0.08) });
+        return () => H.classList.remove('hf-cara');
+      }
+      return montaje(m, pc ? 1.6 : 1.45);
+    });
+
+    // tras la carga (fuentes, 3D) se recalculan posiciones una vez
+    addEventListener('load', () => ST.refresh(), { once: true });
+  } else if (hf) {
+    // sin GSAP (no ha cargado): la foto con capucha queda quieta y la página baja normal
+    hf.style.setProperty('--hf-m', '1');
   }
 }

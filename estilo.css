@@ -573,3 +573,38 @@ html.hf-glitch .hf-neon{transform:translateX(var(--hf-gx,0));filter:hue-rotate(v
 /* 1-dic: el gesto de quitarse la capucha se reproduce solo (no atado al scroll); el vídeo entra y sale con fundido */
 .hf-v{transition:opacity .38s ease}
 .hf-neon{transition:opacity .12s linear}
+
+/* ===== V9 (6-dic) · Inicio FIJO mientras se quita la capucha (pin + scrub, GSAP ScrollTrigger)
+   Gerard 6-dic: «en el móvil no se llega a verme», «cuando baje se quite la capucha y luego haga el scroll».
+   El inicio mide una pantalla (100svh, la altura que no cambia con la barra del navegador) y la foto va DENTRO de él:
+   mientras está fijo se ve entera; cuando se suelta, sube con la página. Las transformaciones del lienzo las lleva GSAP. */
+.inicio{height:100vh;height:100svh;min-height:0}
+.hero-foto{position:absolute;inset:0;
+  --hvx:21%;--hvy:-8%;--hvs:1;--hf-fondo:0;
+  --hf-ml1:8%;--hf-ml2:46%;--hf-mr:0%;--hf-mt:0%;--hf-mb1:78%;--hf-mb2:100%}
+.hero-foto::before{content:"";position:absolute;inset:0;background:#0C0708;opacity:var(--hf-fondo)}
+.hf-lienzo{top:0;transform:none;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent var(--hf-ml1),#000 var(--hf-ml2)),linear-gradient(270deg,transparent 0%,#000 var(--hf-mr)),linear-gradient(180deg,transparent 0%,#000 var(--hf-mt),#000 var(--hf-mb1),transparent var(--hf-mb2));
+  -webkit-mask-composite:source-in,source-in;
+  mask-image:linear-gradient(90deg,transparent var(--hf-ml1),#000 var(--hf-ml2)),linear-gradient(270deg,transparent 0%,#000 var(--hf-mr)),linear-gradient(180deg,transparent 0%,#000 var(--hf-mt),#000 var(--hf-mb1),transparent var(--hf-mb2));
+  mask-composite:intersect}
+.hf-v,.hf-d .hf-v,.hf-m .hf-v{transform:translate(var(--hvx),var(--hvy)) scale(var(--hvs));transition:none}
+.hf-neon{transition:none}
+@media (max-width:820px){
+  .inicio{padding:0;display:block}
+  .hero-foto{--hvx:0%;--hvy:-5%;--hvs:1.1;--hf-ml1:0%;--hf-ml2:0%;--hf-mb1:42%;--hf-mb2:80%}
+  .hf-m{top:54px;transform:none}
+  .inicio-in{position:absolute;left:0;right:0;bottom:0;padding-top:0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .inicio-txt{margin-top:0}
+}
+@media (max-width:820px) and (max-height:700px){
+  .inicio .nombre{font-size:clamp(60px,18vw,84px);margin-bottom:12px}
+  .inicio .lead{margin-bottom:16px}
+}
+/* Movimiento reducido: sin fijar ni vídeo; al bajar, fundido simple de la capucha a la cara */
+@media (prefers-reduced-motion:reduce){
+  .hf-neon .hn{animation:none}
+  .hf-b,.hf-neon{transition:opacity .6s ease}
+  html.hf-cara .hf-b{opacity:1}
+  html.hf-cara .hf-neon{opacity:0}
+}
