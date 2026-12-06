@@ -618,3 +618,9 @@ html.hf-glitch .hf-neon{transform:translateX(var(--hf-gx,0));filter:hue-rotate(v
 /* Revisor 6-dic (4) y vuelta 2: ni punteros, ni etiquetas, ni cajas de selección encima de la escena de Gerard,
    en ningún momento del tramo fijo ni de su fundido, en PC y en móvil. Vuelven al soltar la página (su sección). */
 html.hf-entrada .cursores,html.hf-entrada .cajas-sel,html.hf-entrada .guia{opacity:0!important;visibility:hidden!important;transition:opacity .25s ease,visibility 0s .25s}
+/* Vuelta 4: la barra «12 agentes · Parar · 1x · Tour» tampoco se ve durante el inicio; al volver, todo entra con fundido */
+html.hf-entrada .barra{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:opacity .25s ease,visibility 0s .25s}
+.cajas-sel{transition:opacity .6s ease}
+.barra{transition:opacity .6s ease,transform .35s ease}
+/* Vuelta 4: «Te escriben» entra justo al acabar el fundido del inicio, sin hueco: se monta encima del final del tramo fijo */
+.tras-inicio{margin-top:-100vh;margin-top:-100svh}

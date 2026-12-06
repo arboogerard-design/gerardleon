@@ -430,9 +430,7 @@ setInterval(() => {
           trigger: ini, start: 'top top', end: () => '+=' + Math.round(ini.offsetHeight * largo),
           pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
           onRefresh: pinta,
-          // hf-entrada: aún no ha acabado la entrada · hf-destapa: la capucha ya se está quitando (fuera punteros con nombre en el móvil)
-          onUpdate: (st) => { H.classList.toggle('hf-entrada', st.progress < 0.999); H.classList.toggle('hf-destapa', st.progress > 0.03 && st.progress < 0.999); },
-          onLeave: () => H.classList.remove('hf-glitch', 'hf-entrada', 'hf-destapa'), onLeaveBack: () => { H.classList.remove('hf-glitch', 'hf-destapa'); H.classList.add('hf-entrada'); }
+          onLeave: () => H.classList.remove('hf-glitch'), onLeaveBack: () => H.classList.remove('hf-glitch')
         }
       });
       H.classList.add('hf-entrada');
@@ -455,7 +453,19 @@ setInterval(() => {
         .to(el, { scale: () => encuadre(m).s * 0.97, duration: 0.14, ease: 'power1.inOut' }, 1);
       // el vídeo (2,3 MB) se pide después de la carga, para no competir con la foto del inicio (LCP del móvil)
       if (document.readyState === 'complete') cargaV(m); else addEventListener('load', () => cargaV(m), { once: true });
-      return () => { H.classList.remove('hf-glitch', 'hf-entrada', 'hf-destapa'); estado.g = 0; estado.f = 0; };
+      // Revisor 6-dic (vuelta 4): sin hueco vacío entre el inicio y «Te escriben». La sección siguiente se monta encima del final
+      // del tramo fijo (margin-top: -100svh, clase .tras-inicio), invisible; cuando la escena ya se ha fundido y la página se suelta,
+      // entra con un fundido en los primeros 18 % de pantalla de scroll. Solo entonces vuelven los punteros y la barra (hf-entrada fuera).
+      const sig = ini.parentElement.classList.contains('pin-spacer') ? ini.parentElement.nextElementSibling : ini.nextElementSibling;
+      const finPin = () => tl.scrollTrigger.end;
+      if (sig) {
+        sig.classList.add('tras-inicio');
+        G.fromTo(sig, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', immediateRender: true,
+          scrollTrigger: { trigger: document.body, start: finPin, end: () => finPin() + Math.round(innerHeight * 0.18), scrub: true, invalidateOnRefresh: true,
+            onLeave: () => H.classList.remove('hf-entrada'), onEnterBack: () => H.classList.add('hf-entrada'),
+            onRefresh: (st) => H.classList.toggle('hf-entrada', st.progress < 1) } });
+      }
+      return () => { H.classList.remove('hf-glitch', 'hf-entrada'); if (sig) sig.classList.remove('tras-inicio'); estado.g = 0; estado.f = 0; };
     };
 
     const mm = G.matchMedia();
