@@ -715,3 +715,14 @@ html.sin3d .rg-n{grid-column:1;grid-row:1} html.sin3d .rg-t{grid-column:3;grid-r
 }
 @media (max-width:820px) and (max-height:700px){.ens-frase{font-size:clamp(32px,9vw,44px)}.pr-reel{width:34vw}}
 @media (prefers-reduced-motion:reduce){.pr-reel img{transition:none}}
+
+/* V11 · vuelta 2 del revisor (7-dic): lista de regalos con ancho máximo (el abanico 3D va en el 45 % derecho)
+   y, sin 3D, una imagen fija de respaldo en la mitad derecha de «Qué enseño» (portada real del reel «Así está montado por dentro un sistema con IA»). */
+@media (min-width:821px){html:not(.sin3d) .rg-in{grid-template-columns:minmax(0,min(600px,50vw)) 1fr}html:not(.sin3d) .rg-lista{max-width:min(600px,50vw)}}
+@media (min-width:821px){
+  html.sin3d .ensena::after{content:"";position:absolute;z-index:0;pointer-events:none;
+    right:max(5vw,calc((100vw - 1180px) / 2));top:max(120px,15vh);height:min(58vh,540px);aspect-ratio:9/16;
+    background:url(media/reels/DgkxYCHwBPI.webp) center/cover no-repeat;border-radius:18px;border:1px solid rgba(212,175,55,.45);
+    box-shadow:0 0 0 1px rgba(212,175,55,.18),0 40px 90px -30px rgba(0,0,0,.85),0 0 80px -20px rgba(201,58,110,.35);
+    transform:perspective(1200px) rotateY(-9deg) rotateZ(1.5deg);opacity:.92}
+}

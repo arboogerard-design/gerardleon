@@ -212,7 +212,7 @@ const usar3D = q3d !== '0';
 H.classList.add(usar3D ? 'con3d' : 'sin3d');
 function arrancar3D() {
   if (!usar3D) return;
-  import('./galeria.js?v=24').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
+  import('./galeria.js?v=26').then(m => m.iniciar()).catch(() => { H.classList.remove('con3d'); H.classList.add('sin3d'); });
 }
 
 /* ---------- Túnel: los 3 pasos se encienden con el scroll ---------- */

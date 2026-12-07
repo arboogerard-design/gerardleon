@@ -199,18 +199,23 @@ async function arrancar(renderer) {
   // Las portadas son las de sus regalos publicados (PUBLICADO_GITHUB/regalos/og, recortadas sin la foto). Al pasar el ratón por un regalo
   // de la lista, su portada se adelanta y las demás se apagan. Movimiento con medida: flotan ±3 cm y giran un poco hacia el puntero.
   const REG = ['whatsapp', 'crm', 'web', 'responde', 'segura', 'landing'];
-  const RG_P = new V3(0, 3.25, 2.4), RG_D = 3.6, RG_W = 0.82, RG_H = RG_W * 504 / 616;
+  const RG_P = new V3(0, 3.25, 2.4), RG_D = 3.6, RG_W = 0.5, RG_H = RG_W * 504 / 616, RG_A = 0.15;
+  const RG_MEDIO = RG_A + Math.atan(RG_W * 1.12 / 2 / RG_D); // medio abanico en ángulo, con la carta señalada crecida
   const abanico = new THREE.Group(); escena.add(abanico);
   const cartas = REG.map((k, i) => {
     const t = derecha(cargador.load(`media/regalos/${k}.webp`));
     const m = new THREE.Mesh(new THREE.PlaneGeometry(RG_W, RG_H), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-    const col = i % 3, fila = Math.floor(i / 3), a = (col - 1) * 0.255;
+    const col = i % 3, fila = Math.floor(i / 3), a = (col - 1) * RG_A;
     m.position.set(RG_P.x + Math.sin(a) * RG_D, RG_P.y + (fila ? -0.4 : 0.4), RG_P.z - Math.cos(a) * RG_D);
     m.lookAt(RG_P.x, m.position.y, RG_P.z);
     m.userData = { y0: m.position.y, rot0: m.rotation.y, fase: i * 1.3, s: 1, luz: 1 };
     abanico.add(m); return m;
   });
   abanico.visible = false;
+  const prSec = document.getElementById('prueba');
+  let prPin = null;
+  const prMide = () => { prPin = prSec ? (prSec.parentElement.classList.contains('pin-spacer') ? prSec.parentElement : prSec) : null; };
+  prMide(); addEventListener('load', prMide); setTimeout(prMide, 3000);
   let rgFoco = -1;
   document.querySelectorAll('.rg-item').forEach((a) => {
     const i = REG.indexOf(a.dataset.rg);
@@ -234,8 +239,13 @@ async function arrancar(renderer) {
       // de frente al abanico; en el PC el abanico queda a la derecha (el texto va a la izquierda); en el móvil no se ve
       const centro = new V3(RG_P.x, RG_P.y, RG_P.z - RG_D);
       if (movil) return { pos: RG_P.clone().setY(RG_P.y + 0.1), tgt: centro.clone().setY(RG_P.y - 0.6), orbita: 0, regalos: 0 };
-      const ancho = 2 * RG_D * tanV * asp;
-      return { pos: RG_P.clone().setY(RG_P.y + 0.05), tgt: centro.clone().setX(centro.x - ancho * 0.22), orbita: 0, regalos: 1 };
+      // vuelta 2 (revisor): el abanico cabe entero en el 45 % derecho, pegado a un margen del 4 %
+      // se gira la cámara a la izquierda un ángulo φ tal que el abanico entero quede entre el 55 % y el 96 % del ancho (con perspectiva)
+      const tanH = tanV * asp;
+      const fMax = Math.atan(0.92 * tanH) - RG_MEDIO, fMin = Math.atan(0.1 * tanH) + RG_MEDIO;
+      const fi = fMin <= fMax ? (fMin + fMax) / 2 : fMax;
+      const tgt = new V3(RG_P.x - Math.sin(fi) * RG_D, RG_P.y, RG_P.z - Math.cos(fi) * RG_D);
+      return { pos: RG_P.clone().setY(RG_P.y + 0.05), tgt, orbita: 0, regalos: 1 };
     }
     if (clave === 'tunel0') return { pos: P(-R + 1.2, 0.05), tgt: P(0), orbita: 0, tunel: 1 };
     if (clave === 'tunel1') return { pos: P(L - 10), tgt: P(L), orbita: 0, tunel: 1 };
@@ -390,7 +400,10 @@ async function arrancar(renderer) {
       }
     }
     // regalos: aparecen solo cerca de su sección; flotan y miran un poco al puntero; la del regalo señalado se adelanta
-    const fR = objetivo.regalos || 0;
+    // vuelta 2 (revisor): no se encienden hasta que «prueba» (fija) ha salido de la pantalla
+    let puerta = 1;
+    if (prPin) { const b = prPin.getBoundingClientRect().bottom; puerta = pinza(1 - b / (innerHeight * 0.45)); }
+    const fR = (objetivo.regalos || 0) * puerta;
     abanico.visible = fR > 0.01;
     if (abanico.visible) {
       const tt = reloj.elapsedTime;
