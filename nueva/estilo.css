@@ -225,3 +225,9 @@ body{touch-action:pan-y}
 #grieta{z-index:1;background:linear-gradient(rgba(12,7,8,.15),rgba(12,7,8,.15) 40%,rgba(12,7,8,.92) 85%),url(escenas/neptuno_9.webp) center/cover,var(--noche)}
 .cargando #t1{visibility:visible;z-index:2}
 @media (min-aspect-ratio:4/5){#grieta{background:linear-gradient(90deg,rgba(12,7,8,.92),rgba(12,7,8,.2) 60%),url(escenas/neptuno_16.webp) center/cover,var(--noche)}}
+
+/* sin 3D: nada encima de nada */
+.sin3d #s2 .texto,.sin3d #s2 .cadena{position:relative;inset:auto;translate:none;width:auto}
+.sin3d #s2 .eslabon{position:relative;left:auto;top:auto;transform:none}
+.sin3d .columna{position:relative;left:auto;top:auto;width:auto;height:auto;margin:30px 10px 48px;padding:30px 26px}
+.sin3d .pista{display:none}
