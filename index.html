@@ -1,174 +1,194 @@
 <!doctype html>
-<html lang="es" class="cargando">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gerard León · Equipos de agentes para tu negocio</title>
+<meta name="description" content="Monto equipos de agentes con Claude Code para negocios. Te enseño a hacerlo o te los dejo montados.">
 <link rel="canonical" href="https://gerard.clipeya.com/">
+<meta name="theme-color" content="#0C0708">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://gerard.clipeya.com/">
 <meta property="og:title" content="Gerard León · Tú mandas. Tus agentes trabajan.">
 <meta property="og:description" content="Monto equipos de agentes con Claude Code para negocios. Te enseño a hacerlo o te los dejo montados.">
 <meta property="og:image" content="https://gerard.clipeya.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0C0708">
-<title>Gerard León · Equipos de agentes para tu negocio</title>
-<meta name="description" content="Monto equipos de agentes con Claude Code para negocios. Te enseño a hacerlo o te los dejo montados.">
-<link rel="preload" href="f/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="escenas/neptuno_9.webp" as="image" media="(max-aspect-ratio:4/5)">
-<link rel="preload" href="escenas/neptuno_16.webp" as="image" media="(min-aspect-ratio:4/5)">
-<link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(h){try{var q=location.search,r=matchMedia('(prefers-reduced-motion: reduce)').matches,s=null;try{if(/[?&]cine/.test(q))localStorage.setItem('cine','1');s=localStorage.getItem('cine')}catch(e){}if('WebGL2RenderingContext'in window&&CSS.supports('width','1cqw')&&!/[?&]quieta/.test(q))h.classList.add(!r||s==='1'?'cine':'puede')}catch(e){}})(document.documentElement)</script>
+<link rel="preload" href="f/archivo-tit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=251725">
+<style>.pose{--px:0.02;--py:0.19;--ux:-0.45553;--uy:0.71205;--uw:0.90837;--uh:1.42891}@media(min-aspect-ratio:1001/1000){.pose{--px:0.46;--py:-0.1;--ux:-0.59933;--uy:0.96;--uw:1.28667;--uh:1.86}}</style>
 </head>
 <body>
-<canvas id="escena" aria-hidden="true"></canvas>
-<div id="grieta" aria-hidden="true"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path pathLength="1" d="M58 -2 52 26 57 34 46 62 50 71 41 96 47 101 39 128 44 137 33 165 37 172 30 202"/><path pathLength="1" d="M46 62 31 74 27 88"/><path pathLength="1" d="M47 101 66 116 69 131 80 141"/></svg></div>
-
-<header>
-  <p class="marca">Gerard León</p>
-  <div class="arriba">
-    <button id="sonido" type="button" aria-pressed="false">Con sonido</button>
-    <a class="hablar" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20quiero%20que%20me%20montes%20un%20equipo%20de%20agentes.">Escríbeme</a>
-  </div>
-  <div class="veta"><i id="barra"></i></div>
+<a class="salta" href="#dejar">Ir al contenido</a>
+<header id="cab">
+  <a class="marca" href="#cima">Gerard León</a>
+  <nav aria-label="Principal">
+    <a href="#guias">Guías gratis</a>
+    <a href="https://www.instagram.com/gerardleon.ai/" rel="noopener">Instagram</a>
+    <a class="btn b1" href="https://clipeya.com/#contacto">Que me lo montes</a>
+  </nav>
 </header>
 
-<p id="pista" aria-hidden="true">Arrastra para girarla · toca y cae un rayo</p>
-<main>
-  <section id="s1" aria-label="Tú mandas, tus agentes trabajan">
-    <div class="texto" id="t1">
-      <h1><span data-letras>Tú mandas.</span> <span data-letras>Tus agentes trabajan.</span></h1>
-      <p class="entra">Monto equipos de agentes con Claude Code para negocios. Te enseño a hacerlo o te los dejo montados.</p>
-      <div class="par entra">
-        <a class="boton" href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20quiero%20que%20me%20montes%20un%20equipo%20de%20agentes.">Que me lo montes</a>
-        <a class="boton hueco" href="#gratis">Aprender gratis</a>
+<button class="mueve" type="button" onclick="try{localStorage.setItem('cine','1')}catch(e){}location.href=location.pathname+'?cine'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Verla con movimiento</button>
+
+<main id="cima">
+<div id="peli">
+<div id="cuadro">
+  <div id="fondo" class="plano" aria-hidden="true">
+    <div id="f1" class="plano">
+      <div class="capa" data-capa="e1_cielo" style="--mx:0;--my:0;--mw:1;--mh:1;--gx:0;--gy:0;--gw:1;--gh:1;z-index:1"><picture><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_cielo.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_cielo.webp"><source srcset="escenas/e1_16_cielo.avif" type="image/avif"><img src="escenas/e1_16_cielo.webp" alt="" draggable="false" fetchpriority="high"></picture></div>
+      <div class="capa" data-capa="e1_cabo" style="--mx:0.0;--my:0.28755;--mw:1.0;--mh:0.26466;--gx:0.0;--gy:0.18272;--gw:0.60521;--gh:0.42963;z-index:5"><picture><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_cabo.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_cabo.webp"><source srcset="escenas/e1_16_cabo.avif" type="image/avif"><img src="escenas/e1_16_cabo.webp" alt="" draggable="false"></picture></div>
+      <div class="capa" data-capa="e1_mar" style="--mx:0.0;--my:0.397;--mw:1.0;--mh:0.603;--gx:0.0;--gy:0.35309;--gw:1.0;--gh:0.64691;z-index:7"><picture><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_mar.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_mar.webp"><source srcset="escenas/e1_16_mar.avif" type="image/avif"><img src="escenas/e1_16_mar.webp" alt="" draggable="false"></picture></div>
+      <div class="capa pose" data-capa="e1_escultura" style="z-index:9"><picture><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_escultura.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_escultura.webp"><source srcset="escenas/e1_16_escultura.avif" type="image/avif"><img src="escenas/e1_16_escultura.webp" alt="" draggable="false" fetchpriority="high"></picture></div>
+    </div>
+    <div id="f2" class="plano"></div>
+    <div id="f3" class="plano"></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div id="frente" class="plano" aria-hidden="true">
+    <div id="d1" class="plano">
+      <div class="capa" data-capa="e1_frente" style="--mx:0.0;--my:0.66452;--mw:1.0;--mh:0.33548;--gx:0.0;--gy:0.80864;--gw:1.0;--gh:0.19136;z-index:1"><picture><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_frente.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/e1_9_frente.webp"><source srcset="escenas/e1_16_frente.avif" type="image/avif"><img src="escenas/e1_16_frente.webp" alt="" draggable="false"></picture></div>
+      <div class="nieve"></div><div class="nieve"></div>
+    </div>
+  </div>
+  <div class="velo v1" aria-hidden="true"></div>
+  <div class="velo v2" aria-hidden="true"></div>
+  <div class="velo grano" aria-hidden="true"></div>
+
+  <section class="esc e1" aria-labelledby="t1">
+    <div class="txt on" id="x1">
+      <h1 id="t1"><span data-p>Tú mandas.</span> <span data-p>Tus agentes trabajan.</span></h1>
+      <p class="sube" style="--d:1">Monto equipos de agentes con Claude Code para negocios. Te enseño a hacerlo o te los dejo montados.</p>
+      <div class="par sube" style="--d:2">
+        <a class="btn b1" href="https://clipeya.com/#contacto">Que me lo montes</a>
+        <a class="btn b2" href="#guias">Aprender gratis</a>
       </div>
     </div>
   </section>
 
-  <section id="s2" aria-label="Eres el jefe y el más atado">
-    <div class="texto" id="t2">
-      <h2><span data-letras>Eres el jefe.</span> <span data-letras>Y el más atado.</span></h2>
+  <section class="esc e2" aria-labelledby="t2">
+    <div class="txt" id="x2a"><h2 class="gran" id="t2"><span data-p>Eres el jefe.</span> <span data-p>Y el más atado.</span></h2></div>
+    <div class="txt" id="x2b">
+      <ul class="tareas" aria-label="Lo que haces cada día">
+        <li>Contestar.</li><li>Presupuestar.</li><li>Publicar.</li><li>Perseguir facturas.</li><li>Y mañana, otra vez.</li>
+      </ul>
     </div>
-    <ul class="cadena">
-      <li class="eslabon">Contestar</li>
-      <li class="eslabon">Presupuestar</li>
-      <li class="eslabon">Publicar</li>
-      <li class="eslabon">Perseguir facturas</li>
-      <li class="eslabon">Y mañana, otra vez</li>
+    <div class="txt" id="x2c"><h2 class="gran" data-p>Suelta lo que puede hacer otro.</h2></div>
+  </section>
+
+  <section class="esc e3" aria-labelledby="x3">
+    <h2 class="fijo" id="x3">Mientras tú vendes</h2>
+    <article class="txt parada" id="x3a" data-video>
+      <h3 class="med" data-p>Tu web no trae a nadie, o no la tienes.</h3>
+      <p class="sube" style="--d:1">Se levanta con tus fotos y tus textos, hasta el cobro.</p>
+      <div class="ventana sube" style="--d:2"><video data-src="vid/web.mp4" poster="vid/web.webp" style="background:url(vid/web.webp) center/cover" width="1200" height="750" muted loop playsinline preload="none" aria-label="Una web de coches que se mueve al bajar"></video><span class="ej">Ejemplo</span></div>
+    </article>
+    <article class="txt parada" id="x3b" data-video>
+      <h3 class="med" data-p>Llevas semanas sin publicar.</h3>
+      <p class="sube" style="--d:1">Otro prepara vídeos y publicaciones para toda la semana. Tú dices cuál sale.</p>
+      <div class="ventana sube" style="--d:2"><video data-src="vid/semana.mp4" poster="vid/semana.webp" style="background:url(vid/semana.webp) center/cover" width="1280" height="800" muted loop playsinline preload="none" aria-label="Una semana de vídeos preparados, con el que sale hoy marcado"></video></div>
+    </article>
+    <article class="txt parada" id="x3c">
+      <h3 class="med" data-p>Mandaste el presupuesto y nadie contestó.</h3>
+      <p class="sube" style="--d:1">El de noche no duerme: lo recuerda y te avisa de las citas y de lo que vence.</p>
+      <div class="ventana lista sube" style="--d:2">
+        <header><b>Esta noche, sin ti</b><span class="ej">Ejemplo</span></header>
+        <ol>
+          <li style="--d:0"><time>23:40</time><span><b>Recordatorio a Marta</b><small>Su presupuesto, sin contestar</small></span></li>
+          <li style="--d:1"><time>03:12</time><span><b>Cita con Iván, confirmada</b><small>Jueves a las 10:30</small></span></li>
+          <li style="--d:2"><time>07:00</time><span><b>Aviso: la factura 118 vence</b><small>Mañana, para que no se pase</small></span></li>
+          <li style="--d:3" class="fin"><time>08:15</time><span><b>Marta: «Adelante, empezamos»</b><small>Ha contestado a su presupuesto</small></span></li>
+        </ol>
+      </div>
+    </article>
+  </section>
+</div>
+</div>
+
+<section class="sig" id="dejar" aria-labelledby="t4">
+  <div class="dentro">
+    <h2 class="ver" id="t4">Esto es lo que te puedo dejar montado.</h2>
+    <ul class="oficios">
+      <li class="ver"><b>Webs y tiendas</b><span>Con tus fotos y tus textos, de la primera página al cobro.</span></li>
+      <li class="ver"><b>Contenido en serie</b><span>Una semana de vídeos y publicaciones lista para que elijas.</span></li>
+      <li class="ver"><b>Contactos en orden</b><span>Quién te escribió, qué quería y a quién llamas primero hoy.</span></li>
+      <li class="ver"><b>Portal para clientes</b><span>Cada uno entra, ve su trabajo y te lo aprueba.</span></li>
+      <li class="ver"><b>Correos y seguimiento</b><span>El presupuesto que mandaste no se enfría.</span></li>
+      <li class="ver"><b>Papeleo que se repite</b><span>Lo rellena otro. Tú lo miras y dices sí o no.</span></li>
     </ul>
-    <div class="texto" id="t3">
-      <h2><span data-letras>Suelta lo que puede hacer otro.</span></h2>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="s3" class="dios" aria-label="A quién llamar primero">
-    <div class="texto" id="te">
-      <div class="panel entra" role="img" aria-label="Ejemplo de lista ordenada: llama primero a Marta Soler">
-        <div class="ph"><b>Llama primero a…</b><i>[Ejemplo]</i></div>
-        <ol>
-          <li class="oro"><em>92</em><span><b>Marta Soler</b>Quiere empezar esta semana</span><time>hace 12 min</time></li>
-          <li><em>74</em><span><b>Iván Roca</b>Pide cita para el jueves</span><time>hace 1 h</time></li>
-          <li><em>58</em><span><b>Nuria Bosch</b>Compara dos presupuestos</span><time>hace 3 h</time></li>
-          <li><em>31</em><span><b>Pablo Gil</b>Solo pregunta precios</span><time>ayer</time></li>
-        </ol>
-      </div>
-      <h2><span data-letras>Te escriben y no sabes a quién llamar primero.</span></h2>
-      <p class="entra">Un agente pregunta, ordena los contactos y te dice por quién empezar hoy.</p>
-    </div>
-  </section>
+<section class="sig vino" aria-labelledby="t5">
+  <div class="dentro">
+    <h2 class="ver" id="t5">Cómo va si te lo monto yo.</h2>
+    <ol class="pasos">
+      <li class="ver"><em aria-hidden="true">1</em><b>Me cuentas la tarea</b><span>Con tus palabras o en un audio.</span></li>
+      <li class="ver"><em aria-hidden="true">2</em><b>Te paso el precio cerrado, por escrito</b><span>Pagas al empezar y no cambia por el camino.</span></li>
+      <li class="ver"><em aria-hidden="true">3</em><b>Te lo entrego funcionando</b><span>En tus cuentas y a tu nombre.</span></li>
+    </ol>
+  </div>
+</section>
 
-  <section id="s4" class="dios" aria-label="Contenido para la semana">
-    <div class="texto" id="tt">
-      <h2><span data-letras>Llevas semanas sin publicar.</span></h2>
-      <p class="entra">Otro prepara vídeos y publicaciones para toda la semana. Tú dices cuál sale.</p>
+<section class="sig" id="guias" aria-labelledby="t6">
+  <div class="dentro">
+    <h2 class="ver" id="t6">Hazlo tú. Las guías son gratis.</h2>
+    <div class="guias">
+      <a href="https://arboogerard-design.github.io/regalos/web/"><b>Tu web en 30 minutos</b><span>De tus fotos a una página que se puede enseñar.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://arboogerard-design.github.io/regalos/crm/"><b>Tus contactos en orden en 30 minutos</b><span>Quién te escribió, qué quería y a quién llamas primero.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://arboogerard-design.github.io/regalos/agente/"><b>Doce tareas para tu primer agente</b><span>Elige una de la lista y pruébala esta tarde.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://arboogerard-design.github.io/regalos/noche/"><b>Que trabaje mientras duermes</b><span>Una carpeta, unas reglas y por la mañana está hecho.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://arboogerard-design.github.io/regalos/plantilla/"><b>Cuatro empleados para el papeleo</b><span>Copias, pegas y cambias tus datos.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a href="https://arboogerard-design.github.io/regalos/memoria/"><b>Que no se olvide de nada</b><span>Para no explicarle lo mismo cada día.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
     </div>
-  </section>
+    <p class="nota">Sin correo y sin registrarte. Claude Code no entra en el plan gratis de Claude: hace falta uno de pago. El resto de guías, en <a href="https://www.instagram.com/gerardleon.ai/" rel="noopener">mi Instagram</a>.</p>
+  </div>
+</section>
 
-  <section id="s5" class="dios" aria-label="Tu web">
-    <div class="texto" id="ta">
-      <h2><span data-letras>Tu web no trae a nadie, o no la tienes.</span></h2>
-      <p class="entra">Se levanta con tus fotos y tus textos, hasta el cobro.</p>
+<section class="sig" aria-labelledby="t7" style="padding-top:0">
+  <div class="dentro">
+    <h2 class="ver" id="t7">Lo que te estarás preguntando.</h2>
+    <div class="dudas">
+      <details><summary>¿Tengo que saber programar?</summary><p>No. Me cuentas la tarea como se la contarías a un empleado nuevo.</p></details>
+      <details><summary>¿Y si se equivoca?</summary><p>Lo delicado no sale solo: te lo enseña y tú dices sí o no.</p></details>
+      <details><summary>¿Dónde se queda?</summary><p>En tus cuentas y a tu nombre.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende de la tarea. Antes de empezar tienes el precio cerrado, por escrito.</p></details>
+      <details><summary>¿Y si quiero aprender yo?</summary><p>Empieza por las guías: son gratis, sin correo y sin registrarte.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="s6" class="dios" aria-label="Mientras duermes">
-    <div class="texto" id="ti">
-      <div class="panel noche entra" role="img" aria-label="Ejemplo de lo que hace de noche">
-        <div class="ph"><b>Esta noche, sin ti</b><i>[Ejemplo]</i></div>
-        <ol>
-          <li><em>23:40</em><span><b>Recordatorio enviado</b>Presupuesto de Marta, 4 días</span></li>
-          <li><em>03:12</em><span><b>Cita confirmada</b>Iván, jueves a las 10:30</span></li>
-          <li><em>07:00</em><span><b>Aviso para ti</b>La factura 118 vence mañana</span></li>
-          <li class="oro"><em>08:15</em><span><b>Marta ha contestado</b>«Adelante, empezamos»</span></li>
-        </ol>
-      </div>
-      <h2><span data-letras>Mandaste el presupuesto y nadie contestó.</span></h2>
-      <p class="entra">El de noche no duerme: lo recuerda, te avisa de las citas y de lo que vence, también de madrugada.</p>
-    </div>
-  </section>
-
-  <section id="s7" aria-label="Lo que te puedo dejar montado">
-    <div class="flujo pegado">
-      <h2>Esto es lo que te puedo dejar montado.</h2>
-      <ul id="friso">
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 9h38v30H5zM5 17h38M11 13h2M17 13h2M12 25h14M12 31h24"/></svg></i><b>Webs y tiendas</b><span>De la primera página al cobro, con tus fotos y tus textos.</span></li>
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 5h22v38H13zM21 18l10 6-10 6zM8 11v26M40 11v26"/></svg></i><b>Contenido en serie</b><span>Vídeos y carruseles preparados para varios días.</span></li>
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 11h6M6 24h6M6 37h6M18 11h24M18 24h18M18 37h21"/></svg></i><b>Contactos en orden</b><span>Quién preguntó, quién espera respuesta y qué toca hoy.</span></li>
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 43V15a14 14 0 0 1 28 0v28M6 43h36M29 27h2"/></svg></i><b>Portal para clientes</b><span>Cada uno entra y ve lo suyo, sin escribirte para preguntar.</span></li>
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 11h38v26H5zM5 12l19 15 19-15"/></svg></i><b>Correos y seguimiento</b><span>El presupuesto que mandaste y nadie contestó vuelve a salir.</span></li>
-        <li tabindex="0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11zM29 5v9h9M17 24h15M17 31h15M17 37h9"/></svg></i><b>Papeleo que se repite</b><span>Pedidos a una hoja, el informe del lunes, facturas que vencen.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="s8" aria-label="Cómo va si te lo monto yo">
-    <div class="flujo pegado">
-      <h2>Cómo va si te lo monto yo.</h2>
-      <svg id="rio" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 200C20 176 82 160 62 138S18 118 40 96 82 76 58 56 38 26 50 0"/></svg>
-      <ol class="pasos-3">
-        <li class="columna"><em>I</em><b>Me cuentas la tarea</b><span>Con tus palabras o en un audio.</span></li>
-        <li class="columna"><em>II</em><b>Te paso el precio cerrado, por escrito</b><span>Pagas al empezar y no cambia por el camino.</span></li>
-        <li class="columna"><em>III</em><b>Te lo entrego funcionando</b><span>En tus cuentas y a tu nombre.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="s9" aria-label="Preguntas y guías">
-    <div class="flujo">
-      <h2>Lo que te estarás preguntando.</h2>
-      <div class="dudas">
-        <details><summary>¿Qué es un agente de Claude Code?</summary><p>Un programa que lee, escribe y usa tus herramientas siguiendo tus instrucciones. Le dices qué quieres y lo hace por pasos.</p></details>
-        <details><summary>¿Tengo que saber programar?</summary><p>Para que te lo monte yo, no. Para hacerlo tú, empieza por las guías gratis y verás si te encaja.</p></details>
-        <details><summary>¿A qué puede entrar?</summary><p>A lo que tú decidas. Antes de empezar vemos juntos qué cuentas toca y cuáles no.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>Depende de la tarea. Te paso el precio cerrado antes de empezar.</p></details>
-        <details><summary>¿Cuánto tarda?</summary><p>Depende de la tarea. Te lo digo junto al precio, antes de empezar.</p></details>
-        <details><summary>¿Y si ya tengo algo montado?</summary><p>Se aprovecha lo que funcione. Antes de tocar nada vemos qué tienes y qué se queda.</p></details>
-      </div>
-      <h2 id="gratis">Hazlo tú. Las guías son gratis.</h2>
-      <ul class="guias">
-        <li><a href="https://arboogerard-design.github.io/regalos/web/">Monta tu web con Claude</a></li>
-        <li><a href="https://arboogerard-design.github.io/regalos/prompts/">Los prompts que uso a diario</a></li>
-        <li><a href="https://arboogerard-design.github.io/regalos/crm/">Tus clientes, ordenados</a></li>
-        <li><a href="https://arboogerard-design.github.io/regalos/ventas/">Escribe para vender</a></li>
-        <li><a href="https://arboogerard-design.github.io/regalos/memoria/">Que Claude se acuerde de tu negocio</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="s10" aria-label="Y tú, a vender">
-    <div class="flujo">
-      <h2 class="vender">Y tú, a vender.</h2>
-      <form id="cuenta" novalidate data-wa="34623581270">
-        <label for="tarea">¿Qué tarea te come más horas cada semana?</label>
-        <textarea id="tarea" maxlength="600" rows="3" placeholder="Los presupuestos. Los hago de noche y tardo tres días en mandarlos."></textarea>
-        <p id="aviso" role="alert"></p>
-        <button class="boton" type="submit">Mandármelo por WhatsApp</button>
-        <small>Se abre tu WhatsApp con el texto escrito. Lo envías tú y aquí no se guarda nada.</small>
-      </form>
-      <footer><span>Gerard León. Esta página también la han montado mis agentes.</span><a href="legal.html">Aviso legal y privacidad</a></footer>
-    </div>
-  </section>
+<section class="sig alba" aria-labelledby="t8">
+  <picture aria-hidden="true"><source media="(max-aspect-ratio:1/1)" srcset="escenas/alba_9.avif" type="image/avif"><source media="(max-aspect-ratio:1/1)" srcset="escenas/alba_9.webp"><source srcset="escenas/alba_16.avif" type="image/avif"><img src="escenas/alba_16.webp" alt="" loading="lazy" width="2880" height="1620"></picture>
+  <div class="dentro">
+    <h2 class="ver" id="t8">Y tú, a vender.</h2>
+    <div class="par ver"><a class="btn b1" href="https://clipeya.com/#contacto">Que me lo montes</a><a class="btn b2" href="#guias">Aprender gratis</a></div>
+  </div>
+</section>
 </main>
-<script src="js/pagina.js?v=1220" defer></script>
+
+<footer class="pie">
+  <span>Gerard León</span>
+  <ul>
+    <li><a href="#guias">Guías</a></li>
+    <li><a href="https://www.instagram.com/gerardleon.ai/" rel="noopener">@gerardleon.ai</a></li>
+    <li><a href="https://wa.me/34623581270?text=Hola%20Gerard%2C%20quiero%20que%20me%20montes%20un%20equipo%20de%20agentes." rel="noopener">WhatsApp</a></li>
+    <li><a href="legal.html">Aviso legal y privacidad</a></li>
+    <li><a href="legal.html#creditos">Créditos</a></li>
+  </ul>
+</footer>
+<script>(function(){var c=document.getElementById("cab"),d=document.getElementById("dejar"),f=function(){c.classList.toggle("pasa",d.getBoundingClientRect().top<90);document.querySelector(".mueve").classList.toggle("va",scrollY>innerHeight*.5)};addEventListener("scroll",f,{passive:true});f()})();</script>
+<script>
+(function(){var d=document,q=function(s){return [].slice.call(d.querySelectorAll(s))};if(!d.documentElement.classList.contains('cine'))return;
+q('h1,h2,h3').forEach(function(h){var l=h.matches('[data-p]')?[h]:[].slice.call(h.querySelectorAll('[data-p]')),n=0;if(!l.length)return;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());l.forEach(function(e){e.innerHTML=e.textContent.trim().split(/\s+/).map(function(w){return '<span class="p" aria-hidden="true"><i style="--n:'+(n++)+'">'+w+'</i></span>'}).join(' ')})});
+var x=d.getElementById('x1');x.classList.remove('on');requestAnimationFrame(function(){requestAnimationFrame(function(){x.classList.add('on')})});
+var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});q('.ver').forEach(function(e){o.observe(e)})})();
+</script>
+<script type="module" src="js/cine.js?v=251725"></script>
 </body>
 </html>
