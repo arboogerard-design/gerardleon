@@ -10,4 +10,4 @@
   });
 })();
 // el 3D se pide cuando la portada ya está pintada
-requestAnimationFrame(function () { setTimeout(function () { var s = document.createElement('script'); s.src = 'js/escena.js'; document.body.appendChild(s); }, 0); });
+requestAnimationFrame(function () { setTimeout(function () { var s = document.createElement('script'); s.src = 'js/escena.js?v=1220'; document.body.appendChild(s); }, 0); });
